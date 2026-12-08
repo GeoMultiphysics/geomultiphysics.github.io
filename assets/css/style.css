@@ -946,11 +946,11 @@ ul.items > li::before {
 .site-footer :focus-visible { outline-color: var(--banner-accent); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; }
 .footer-links a { display: inline-block; padding: 6px 0; }
-.site-footer .legal, .site-footer .updated { font-size: 0.82rem; }
+.site-footer .updated { font-size: 0.82rem; }
 
 @media (min-width: 900px) {
   .site-footer .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
-  .site-footer .legal, .site-footer .updated { grid-column: 1 / -1; }
+  .site-footer .updated { grid-column: 1 / -1; }
 }
 
 /* ---------- 14. 404 ---------- */

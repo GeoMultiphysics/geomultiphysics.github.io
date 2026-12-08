@@ -46,8 +46,6 @@ and open http://localhost:8766.
 | `tools/make_preview.py` | Zips the site so it opens from a folder on another computer | Python only |
 | `tools/og-image.html` | Source of `assets/img/og-image.png`; the steps are in the file | a browser |
 
-## Licences and trade marks
+## Licences
 
 The Lato font files are under the SIL Open Font License (`assets/fonts/OFL.txt`).
-OpenFOAM is a registered trade mark of OpenCFD Limited, producer and distributor of the OpenFOAM
-software via www.openfoam.com. This site is not approved or endorsed by OpenCFD Limited.
