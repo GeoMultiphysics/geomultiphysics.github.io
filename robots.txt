@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geomultiphysics.github.io/sitemap.xml

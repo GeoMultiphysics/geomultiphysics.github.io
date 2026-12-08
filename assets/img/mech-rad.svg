@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="920" height="600" role="img" aria-labelledby="mech-rad-t mech-rad-d" font-family="Lato, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="mech-rad-t">How one inventory of radionuclides drives decay, heat and dose</title>
+<desc id="mech-rad-d">A waste package in clay, in four steps. Migration: nuclides leave the package and spread into the clay, and some of them sorb on it. Decay: dissolved and sorbed nuclides alike turn from parent into daughter. Heat and dose: the decays warm the clay around the package and send out gamma radiation. Feedback: in the warm clay two sorbed nuclides come free and the dissolved ones spread further. Three bars show the parent falling, the daughter rising and the temperature rising.</desc>
+<defs>
+<clipPath id="box"><rect x="10" y="10" width="280" height="280" rx="10"/></clipPath>
+<pattern id="stipple" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#b39f7c"/><circle cx="6.5" cy="6.5" r=".9" fill="#b39f7c"/></pattern><radialGradient id="heat"><stop offset=".22" stop-color="#d9742b" stop-opacity=".62"/><stop offset="1" stop-color="#d9742b" stop-opacity="0"/></radialGradient>
+<style>
+.a1{opacity:1;animation:a1 18s ease-in-out infinite}
+@keyframes a1{0%{opacity:0}48%{opacity:0}52%{opacity:0.55}62%{opacity:1}93%{opacity:1}96%{opacity:0}100%{opacity:0}}
+.a2{transform:scale(1.7);opacity:.7;animation:a2 18s linear infinite}
+@keyframes a2{0%{transform:scale(1);opacity:0}50%{transform:scale(1);opacity:0}51%{transform:scale(1.2);opacity:1}56%{transform:scale(2.3);opacity:.8}60%{transform:scale(3.1);opacity:0}70%{transform:scale(1);opacity:0}71%{transform:scale(1.2);opacity:1}76%{transform:scale(2.3);opacity:.8}80%{transform:scale(3.1);opacity:0}100%{transform:scale(1);opacity:0}}
+.a3{transform:scale(2.5);opacity:.7;animation:a3 18s linear infinite}
+@keyframes a3{0%{transform:scale(1);opacity:0}60%{transform:scale(1);opacity:0}61%{transform:scale(1.2);opacity:1}66%{transform:scale(2.3);opacity:.8}70%{transform:scale(3.1);opacity:0}80%{transform:scale(1);opacity:0}81%{transform:scale(1.2);opacity:1}86%{transform:scale(2.3);opacity:.8}90%{transform:scale(3.1);opacity:0}100%{transform:scale(1);opacity:0}}
+.a4{opacity:1;animation:a4 18s linear infinite}
+@keyframes a4{0%{opacity:0}27%{opacity:0}27.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a5{transform:scale(1);opacity:0;animation:a5 18s linear infinite}
+@keyframes a5{0%{transform:scale(1);opacity:0}27%{transform:scale(1);opacity:0}27.6%{transform:scale(1.4);opacity:1}31.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a6{transform:translate(85.2px,12px);opacity:1;animation:a6 18s linear infinite}
+@keyframes a6{0%{transform:translate(0px,0px);opacity:0}2%{transform:translate(0px,0px);opacity:0}3.5%{transform:translate(17px,2.4px);opacity:1}6%{transform:translate(47.3px,6.6px);opacity:1}8%{transform:translate(63.9px,9px);opacity:1}10%{transform:translate(75.7px,10.6px);opacity:1}12%{transform:translate(82.8px,11.6px);opacity:1}14%{transform:translate(85.2px,12px);opacity:1}72%{transform:translate(85.2px,12px);opacity:1}88%{transform:translate(108.9px,15.3px);opacity:1}93%{transform:translate(108.9px,15.3px);opacity:1}96%{transform:translate(108.9px,15.3px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a7{opacity:1;animation:a7 18s linear infinite}
+@keyframes a7{0%{opacity:0}19%{opacity:0}21%{opacity:1}97%{opacity:1}100%{opacity:0}}
+.a8{transform:translate(43.7px,31.7px);opacity:1;animation:a8 18s linear infinite}
+@keyframes a8{0%{transform:translate(0px,0px);opacity:0}7%{transform:translate(0px,0px);opacity:0}8.5%{transform:translate(8.7px,6.3px);opacity:1}11%{transform:translate(24.3px,17.6px);opacity:1}13%{transform:translate(32.8px,23.8px);opacity:1}15%{transform:translate(38.8px,28.2px);opacity:1}17%{transform:translate(42.5px,30.9px);opacity:1}19%{transform:translate(43.7px,31.7px);opacity:1}75%{transform:translate(43.7px,31.7px);opacity:1}88%{transform:translate(43.7px,31.7px);opacity:1}93%{transform:translate(43.7px,31.7px);opacity:1}96%{transform:translate(43.7px,31.7px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a9{opacity:1;animation:a9 18s linear infinite}
+@keyframes a9{0%{opacity:0}33%{opacity:0}33.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a10{transform:scale(1);opacity:0;animation:a10 18s linear infinite}
+@keyframes a10{0%{transform:scale(1);opacity:0}33%{transform:scale(1);opacity:0}33.6%{transform:scale(1.4);opacity:1}37.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a11{transform:translate(37.8px,68.2px);opacity:1;animation:a11 18s linear infinite}
+@keyframes a11{0%{transform:translate(0px,0px);opacity:0}3%{transform:translate(0px,0px);opacity:0}4.5%{transform:translate(7.6px,13.6px);opacity:1}7%{transform:translate(21px,37.9px);opacity:1}9%{transform:translate(28.4px,51.2px);opacity:1}11%{transform:translate(33.6px,60.6px);opacity:1}13%{transform:translate(36.8px,66.3px);opacity:1}15%{transform:translate(37.8px,68.2px);opacity:1}72%{transform:translate(37.8px,68.2px);opacity:1}88%{transform:translate(53.3px,96.2px);opacity:1}93%{transform:translate(53.3px,96.2px);opacity:1}96%{transform:translate(53.3px,96.2px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a12{transform:translate(3.2px,91.9px);opacity:1;animation:a12 18s linear infinite}
+@keyframes a12{0%{transform:translate(0px,0px);opacity:0}8%{transform:translate(0px,0px);opacity:0}9.5%{transform:translate(0.6px,18.4px);opacity:1}12%{transform:translate(1.8px,51.1px);opacity:1}14%{transform:translate(2.4px,69px);opacity:1}16%{transform:translate(2.9px,81.7px);opacity:1}18%{transform:translate(3.1px,89.4px);opacity:1}20%{transform:translate(3.2px,91.9px);opacity:1}72%{transform:translate(3.2px,91.9px);opacity:1}88%{transform:translate(3.8px,109.9px);opacity:1}93%{transform:translate(3.8px,109.9px);opacity:1}96%{transform:translate(3.8px,109.9px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a13{opacity:1;animation:a13 18s linear infinite}
+@keyframes a13{0%{opacity:0}30%{opacity:0}30.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a14{transform:scale(1);opacity:0;animation:a14 18s linear infinite}
+@keyframes a14{0%{transform:scale(1);opacity:0}30%{transform:scale(1);opacity:0}30.6%{transform:scale(1.4);opacity:1}34.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a15{opacity:1;animation:a15 18s linear infinite}
+@keyframes a15{0%{opacity:0}16%{opacity:0}18%{opacity:1}71%{opacity:1}75%{opacity:0}100%{opacity:0}}
+.a16{transform:translate(-18.7px,46.4px);opacity:1;animation:a16 18s linear infinite}
+@keyframes a16{0%{transform:translate(0px,0px);opacity:0}4%{transform:translate(0px,0px);opacity:0}5.5%{transform:translate(-3.7px,9.3px);opacity:1}8%{transform:translate(-10.4px,25.8px);opacity:1}10%{transform:translate(-14px,34.8px);opacity:1}12%{transform:translate(-16.6px,41.2px);opacity:1}14%{transform:translate(-18.2px,45.1px);opacity:1}16%{transform:translate(-18.7px,46.4px);opacity:1}75%{transform:translate(-18.7px,46.4px);opacity:1}88%{transform:translate(-26.2px,64.9px);opacity:1}93%{transform:translate(-26.2px,64.9px);opacity:1}96%{transform:translate(-26.2px,64.9px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a17{transform:translate(-60.4px,52.5px);opacity:1;animation:a17 18s linear infinite}
+@keyframes a17{0%{transform:translate(0px,0px);opacity:0}9%{transform:translate(0px,0px);opacity:0}10.5%{transform:translate(-12.1px,10.5px);opacity:1}13%{transform:translate(-33.5px,29.2px);opacity:1}15%{transform:translate(-45.3px,39.4px);opacity:1}17%{transform:translate(-53.7px,46.7px);opacity:1}19%{transform:translate(-58.7px,51px);opacity:1}21%{transform:translate(-60.4px,52.5px);opacity:1}72%{transform:translate(-60.4px,52.5px);opacity:1}88%{transform:translate(-83px,72.2px);opacity:1}93%{transform:translate(-83px,72.2px);opacity:1}96%{transform:translate(-83px,72.2px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a18{opacity:1;animation:a18 18s linear infinite}
+@keyframes a18{0%{opacity:0}39%{opacity:0}39.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a19{transform:scale(1);opacity:0;animation:a19 18s linear infinite}
+@keyframes a19{0%{transform:scale(1);opacity:0}39%{transform:scale(1);opacity:0}39.6%{transform:scale(1.4);opacity:1}43.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a20{transform:translate(-67.9px,16.9px);opacity:1;animation:a20 18s linear infinite}
+@keyframes a20{0%{transform:translate(0px,0px);opacity:0}5%{transform:translate(0px,0px);opacity:0}6.5%{transform:translate(-13.6px,3.4px);opacity:1}9%{transform:translate(-37.7px,9.4px);opacity:1}11%{transform:translate(-50.9px,12.7px);opacity:1}13%{transform:translate(-60.4px,15.1px);opacity:1}15%{transform:translate(-66px,16.5px);opacity:1}17%{transform:translate(-67.9px,16.9px);opacity:1}72%{transform:translate(-67.9px,16.9px);opacity:1}88%{transform:translate(-99px,24.7px);opacity:1}93%{transform:translate(-99px,24.7px);opacity:1}96%{transform:translate(-99px,24.7px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a21{opacity:1;animation:a21 18s linear infinite}
+@keyframes a21{0%{opacity:0}36%{opacity:0}36.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a22{transform:scale(1);opacity:0;animation:a22 18s linear infinite}
+@keyframes a22{0%{transform:scale(1);opacity:0}36%{transform:scale(1);opacity:0}36.6%{transform:scale(1.4);opacity:1}40.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a23{opacity:1;animation:a23 18s linear infinite}
+@keyframes a23{0%{opacity:0}22%{opacity:0}24%{opacity:1}97%{opacity:1}100%{opacity:0}}
+.a24{transform:translate(-55.1px,-9.7px);opacity:1;animation:a24 18s linear infinite}
+@keyframes a24{0%{transform:translate(0px,0px);opacity:0}10%{transform:translate(0px,0px);opacity:0}11.5%{transform:translate(-11px,-1.9px);opacity:1}14%{transform:translate(-30.6px,-5.4px);opacity:1}16%{transform:translate(-41.4px,-7.3px);opacity:1}18%{transform:translate(-49px,-8.6px);opacity:1}20%{transform:translate(-53.6px,-9.5px);opacity:1}22%{transform:translate(-55.1px,-9.7px);opacity:1}75%{transform:translate(-55.1px,-9.7px);opacity:1}88%{transform:translate(-55.1px,-9.7px);opacity:1}93%{transform:translate(-55.1px,-9.7px);opacity:1}96%{transform:translate(-55.1px,-9.7px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a25{transform:translate(-72.1px,-50.5px);opacity:1;animation:a25 18s linear infinite}
+@keyframes a25{0%{transform:translate(0px,0px);opacity:0}6%{transform:translate(0px,0px);opacity:0}7.5%{transform:translate(-14.4px,-10.1px);opacity:1}10%{transform:translate(-40px,-28px);opacity:1}12%{transform:translate(-54.1px,-37.9px);opacity:1}14%{transform:translate(-64.1px,-44.9px);opacity:1}16%{transform:translate(-70.1px,-49.1px);opacity:1}18%{transform:translate(-72.1px,-50.5px);opacity:1}72%{transform:translate(-72.1px,-50.5px);opacity:1}88%{transform:translate(-90.1px,-63.1px);opacity:1}93%{transform:translate(-90.1px,-63.1px);opacity:1}96%{transform:translate(-90.1px,-63.1px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a26{opacity:1;animation:a26 18s linear infinite}
+@keyframes a26{0%{opacity:0}45%{opacity:0}45.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a27{transform:scale(1);opacity:0;animation:a27 18s linear infinite}
+@keyframes a27{0%{transform:scale(1);opacity:0}45%{transform:scale(1);opacity:0}45.6%{transform:scale(1.4);opacity:1}49.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a28{transform:translate(-33.6px,-65.9px);opacity:1;animation:a28 18s linear infinite}
+@keyframes a28{0%{transform:translate(0px,0px);opacity:0}2%{transform:translate(0px,0px);opacity:0}3.5%{transform:translate(-6.7px,-13.2px);opacity:1}6%{transform:translate(-18.7px,-36.6px);opacity:1}8%{transform:translate(-25.2px,-49.5px);opacity:1}10%{transform:translate(-29.9px,-58.6px);opacity:1}12%{transform:translate(-32.7px,-64.1px);opacity:1}14%{transform:translate(-33.6px,-65.9px);opacity:1}72%{transform:translate(-33.6px,-65.9px);opacity:1}88%{transform:translate(-48.1px,-94.4px);opacity:1}93%{transform:translate(-48.1px,-94.4px);opacity:1}96%{transform:translate(-48.1px,-94.4px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a29{opacity:1;animation:a29 18s linear infinite}
+@keyframes a29{0%{opacity:0}19%{opacity:0}21%{opacity:1}71%{opacity:1}75%{opacity:0}100%{opacity:0}}
+.a30{transform:translate(-1.8px,-52px);opacity:1;animation:a30 18s linear infinite}
+@keyframes a30{0%{transform:translate(0px,0px);opacity:0}7%{transform:translate(0px,0px);opacity:0}8.5%{transform:translate(-0.4px,-10.4px);opacity:1}11%{transform:translate(-1px,-28.9px);opacity:1}13%{transform:translate(-1.4px,-39px);opacity:1}15%{transform:translate(-1.6px,-46.2px);opacity:1}17%{transform:translate(-1.8px,-50.5px);opacity:1}19%{transform:translate(-1.8px,-52px);opacity:1}75%{transform:translate(-1.8px,-52px);opacity:1}88%{transform:translate(-2.5px,-72px);opacity:1}93%{transform:translate(-2.5px,-72px);opacity:1}96%{transform:translate(-2.5px,-72px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a31{transform:translate(31.5px,-77.9px);opacity:1;animation:a31 18s linear infinite}
+@keyframes a31{0%{transform:translate(0px,0px);opacity:0}3%{transform:translate(0px,0px);opacity:0}4.5%{transform:translate(6.3px,-15.6px);opacity:1}7%{transform:translate(17.5px,-43.3px);opacity:1}9%{transform:translate(23.6px,-58.4px);opacity:1}11%{transform:translate(28px,-69.2px);opacity:1}13%{transform:translate(30.6px,-75.7px);opacity:1}15%{transform:translate(31.5px,-77.9px);opacity:1}72%{transform:translate(31.5px,-77.9px);opacity:1}88%{transform:translate(41.2px,-102px);opacity:1}93%{transform:translate(41.2px,-102px);opacity:1}96%{transform:translate(41.2px,-102px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a32{opacity:1;animation:a32 18s linear infinite}
+@keyframes a32{0%{opacity:0}42%{opacity:0}42.8%{opacity:1}97%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.a33{transform:scale(1);opacity:0;animation:a33 18s linear infinite}
+@keyframes a33{0%{transform:scale(1);opacity:0}42%{transform:scale(1);opacity:0}42.6%{transform:scale(1.4);opacity:1}46.5%{transform:scale(3.6);opacity:0}100%{transform:scale(1);opacity:0}}
+.a34{opacity:1;animation:a34 18s linear infinite}
+@keyframes a34{0%{opacity:0}20%{opacity:0}22%{opacity:1}97%{opacity:1}100%{opacity:0}}
+.a35{transform:translate(43.1px,-38.8px);opacity:1;animation:a35 18s linear infinite}
+@keyframes a35{0%{transform:translate(0px,0px);opacity:0}8%{transform:translate(0px,0px);opacity:0}9.5%{transform:translate(8.6px,-7.8px);opacity:1}12%{transform:translate(23.9px,-21.6px);opacity:1}14%{transform:translate(32.3px,-29.1px);opacity:1}16%{transform:translate(38.3px,-34.5px);opacity:1}18%{transform:translate(41.9px,-37.7px);opacity:1}20%{transform:translate(43.1px,-38.8px);opacity:1}75%{transform:translate(43.1px,-38.8px);opacity:1}88%{transform:translate(43.1px,-38.8px);opacity:1}93%{transform:translate(43.1px,-38.8px);opacity:1}96%{transform:translate(43.1px,-38.8px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a36{transform:translate(68.1px,-23.4px);opacity:1;animation:a36 18s linear infinite}
+@keyframes a36{0%{transform:translate(0px,0px);opacity:0}4%{transform:translate(0px,0px);opacity:0}5.5%{transform:translate(13.6px,-4.7px);opacity:1}8%{transform:translate(37.8px,-13px);opacity:1}10%{transform:translate(51.1px,-17.6px);opacity:1}12%{transform:translate(60.5px,-20.8px);opacity:1}14%{transform:translate(66.2px,-22.8px);opacity:1}16%{transform:translate(68.1px,-23.4px);opacity:1}72%{transform:translate(68.1px,-23.4px);opacity:1}88%{transform:translate(98.3px,-33.9px);opacity:1}93%{transform:translate(98.3px,-33.9px);opacity:1}96%{transform:translate(98.3px,-33.9px);opacity:0}97%{transform:translate(0px,0px);opacity:0}100%{transform:translate(0px,0px);opacity:0}}
+.a37{opacity:1;animation:a37 18s linear infinite}
+@keyframes a37{0%{opacity:0}51%{opacity:0}52.5%{opacity:1}93%{opacity:1}94.5%{opacity:0}100%{opacity:0}}
+.a38{opacity:0;animation:a38 18s linear infinite}
+@keyframes a38{0%{opacity:0}1.5%{opacity:1}24%{opacity:1}25.5%{opacity:0}100%{opacity:0}}
+.a39{opacity:1;animation:a39 18s linear infinite}
+@keyframes a39{0%{opacity:1}1.5%{opacity:0}24%{opacity:0}25.5%{opacity:1}100%{opacity:1}}
+.a40{opacity:0;animation:a40 18s linear infinite}
+@keyframes a40{0%{opacity:0}24%{opacity:0}25.5%{opacity:1}48%{opacity:1}49.5%{opacity:0}100%{opacity:0}}
+.a41{opacity:1;animation:a41 18s linear infinite}
+@keyframes a41{0%{opacity:1}24%{opacity:1}25.5%{opacity:0}48%{opacity:0}49.5%{opacity:1}100%{opacity:1}}
+.a42{opacity:1;animation:a42 18s linear infinite}
+@keyframes a42{0%{opacity:0}48%{opacity:0}49.5%{opacity:1}70%{opacity:1}71.5%{opacity:0}100%{opacity:0}}
+.a43{opacity:0;animation:a43 18s linear infinite}
+@keyframes a43{0%{opacity:1}48%{opacity:1}49.5%{opacity:0}70%{opacity:0}71.5%{opacity:1}100%{opacity:1}}
+.a44{opacity:0;animation:a44 18s linear infinite}
+@keyframes a44{0%{opacity:0}70%{opacity:0}71.5%{opacity:1}98.5%{opacity:1}100%{opacity:0}}
+.a45{opacity:1;animation:a45 18s linear infinite}
+@keyframes a45{0%{opacity:1}70%{opacity:1}71.5%{opacity:0}98.5%{opacity:0}100%{opacity:1}}
+.a46{transform:scaleX(0.47);animation:a46 18s ease-in-out infinite}
+@keyframes a46{0%{transform:scaleX(1)}26%{transform:scaleX(1)}46%{transform:scaleX(0.5)}95%{transform:scaleX(0.44)}99%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.a47{transform:scaleX(0.53);animation:a47 18s ease-in-out infinite}
+@keyframes a47{0%{transform:scaleX(0)}26%{transform:scaleX(0)}46%{transform:scaleX(0.5)}95%{transform:scaleX(0.56)}99%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+.a48{transform:scaleX(0.72);animation:a48 18s ease-in-out infinite}
+@keyframes a48{0%{transform:scaleX(0.08)}42%{transform:scaleX(0.08)}64%{transform:scaleX(0.7)}95%{transform:scaleX(0.82)}99%{transform:scaleX(0.08)}100%{transform:scaleX(0.08)}}
+.stream{stroke-dasharray:7 6;animation:drift 1.5s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</defs>
+<g clip-path="url(#box)">
+<rect x="10" y="10" width="280" height="280" fill="#eadfca"/><rect x="10" y="10" width="280" height="280" fill="url(#stipple)"/>
+<g transform="translate(150 150)">
+<circle class="a1" r="132" fill="url(#heat)"/>
+<circle class="a2" r="42" fill="none" stroke="#4a5560" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+<circle class="a3" r="42" fill="none" stroke="#4a5560" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+<g class="a6"><circle r="5" fill="#8b3d73"/><circle class="a4" r="5" fill="#17626b"/></g>
+<g class="a8"><circle r="5" fill="#8b3d73"/><circle class="a7" r="8" fill="none" stroke="#17222b" stroke-width="1.3" stroke-dasharray="2.4 2.4"/></g>
+<g class="a11"><circle r="5" fill="#8b3d73"/><circle class="a9" r="5" fill="#17626b"/></g>
+<g class="a12"><circle r="5" fill="#8b3d73"/></g>
+<g class="a16"><circle r="5" fill="#8b3d73"/><circle class="a13" r="5" fill="#17626b"/><circle class="a15" r="8" fill="none" stroke="#17222b" stroke-width="1.3" stroke-dasharray="2.4 2.4"/></g>
+<g class="a17"><circle r="5" fill="#8b3d73"/></g>
+<g class="a20"><circle r="5" fill="#8b3d73"/><circle class="a18" r="5" fill="#17626b"/></g>
+<g class="a24"><circle r="5" fill="#8b3d73"/><circle class="a21" r="5" fill="#17626b"/><circle class="a23" r="8" fill="none" stroke="#17222b" stroke-width="1.3" stroke-dasharray="2.4 2.4"/></g>
+<g class="a25"><circle r="5" fill="#8b3d73"/></g>
+<g class="a28"><circle r="5" fill="#8b3d73"/><circle class="a26" r="5" fill="#17626b"/></g>
+<g class="a30"><circle r="5" fill="#8b3d73"/><circle class="a29" r="8" fill="none" stroke="#17222b" stroke-width="1.3" stroke-dasharray="2.4 2.4"/></g>
+<g class="a31"><circle r="5" fill="#8b3d73"/></g>
+<g class="a35"><circle r="5" fill="#8b3d73"/><circle class="a32" r="5" fill="#17626b"/><circle class="a34" r="8" fill="none" stroke="#17222b" stroke-width="1.3" stroke-dasharray="2.4 2.4"/></g>
+<g class="a36"><circle r="5" fill="#8b3d73"/></g>
+<g transform="translate(85.2 12)"><circle class="a5" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(37.8 68.2)"><circle class="a10" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(-18.7 46.4)"><circle class="a14" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(-67.9 16.9)"><circle class="a19" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(-55.1 -9.7)"><circle class="a22" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(-33.6 -65.9)"><circle class="a27" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<g transform="translate(43.1 -38.8)"><circle class="a33" r="6" fill="none" stroke="#a34a15" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+<rect x="-27" y="-27" width="54" height="54" rx="9" fill="#17222b"/><rect x="-21" y="-21" width="42" height="42" rx="6" fill="none" stroke="#66737d"/>
+<text x="0" y="4" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">waste</text>
+</g>
+<g class="a37"><text x="281" y="31" font-size="12.5" font-weight="700" fill="#a34a15" text-anchor="end">decay heat</text><text x="20" y="31" font-size="12.5" font-weight="700" fill="#4a5560" text-anchor="start">γ radiation</text></g>
+<text x="280" y="281" font-size="12" font-weight="400" fill="#5a4a2f" text-anchor="end">clay</text>
+<rect x="17" y="264" width="70" height="20" rx="10" fill="#fff" fill-opacity=".88"/><circle cx="30" cy="274" r="4" fill="#8b3d73"/><circle cx="30" cy="274" r="6.6" fill="none" stroke="#17222b" stroke-width="1.2" stroke-dasharray="2.2 2.2"/><text x="42" y="278" font-size="12" font-weight="400" fill="#17222b" text-anchor="start">sorbed</text>
+</g>
+<rect x="10" y="10" width="280" height="280" rx="10" fill="none" stroke="#cfc8ba"/>
+<g class="a39"><circle cx="313" cy="25.5" r="8.5" fill="none" stroke="#b3ab9b"/><text x="313" y="29.2" font-size="10.5" font-weight="700" fill="#4f5b64" text-anchor="middle">1</text><text x="329" y="30" font-size="13" font-weight="400" fill="#4f5b64" text-anchor="start">Migration</text></g>
+<g class="a38"><circle cx="313" cy="25.5" r="8.5" fill="#8b3d73"/><text x="313" y="29.2" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="329" y="30" font-size="13" font-weight="700" fill="#17222b" text-anchor="start">Migration</text></g>
+<g class="a38"><text x="304" y="122" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">Nuclides leave the</text><text x="304" y="139" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">package. Some sorb</text><text x="304" y="156" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">on the clay.</text></g>
+<g class="a41"><circle cx="313" cy="46.5" r="8.5" fill="none" stroke="#b3ab9b"/><text x="313" y="50.2" font-size="10.5" font-weight="700" fill="#4f5b64" text-anchor="middle">2</text><text x="329" y="51" font-size="13" font-weight="400" fill="#4f5b64" text-anchor="start">Decay</text></g>
+<g class="a40"><circle cx="313" cy="46.5" r="8.5" fill="#8b3d73"/><text x="313" y="50.2" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="329" y="51" font-size="13" font-weight="700" fill="#17222b" text-anchor="start">Decay</text></g>
+<g class="a40"><text x="304" y="122" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">Dissolved or sorbed,</text><text x="304" y="139" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">every atom decays.</text><text x="304" y="156" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">Daughters grow in.</text></g>
+<g class="a43"><circle cx="313" cy="67.5" r="8.5" fill="none" stroke="#b3ab9b"/><text x="313" y="71.2" font-size="10.5" font-weight="700" fill="#4f5b64" text-anchor="middle">3</text><text x="329" y="72" font-size="13" font-weight="400" fill="#4f5b64" text-anchor="start">Heat and dose</text></g>
+<g class="a42"><circle cx="313" cy="67.5" r="8.5" fill="#8b3d73"/><text x="313" y="71.2" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="329" y="72" font-size="13" font-weight="700" fill="#17222b" text-anchor="start">Heat and dose</text></g>
+<g class="a42"><text x="304" y="122" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">Each decay releases</text><text x="304" y="139" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">heat; many also emit</text><text x="304" y="156" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">γ radiation.</text></g>
+<g class="a45"><circle cx="313" cy="88.5" r="8.5" fill="none" stroke="#b3ab9b"/><text x="313" y="92.2" font-size="10.5" font-weight="700" fill="#4f5b64" text-anchor="middle">4</text><text x="329" y="93" font-size="13" font-weight="400" fill="#4f5b64" text-anchor="start">Feedback</text></g>
+<g class="a44"><circle cx="313" cy="88.5" r="8.5" fill="#8b3d73"/><text x="313" y="92.2" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="329" y="93" font-size="13" font-weight="700" fill="#17222b" text-anchor="start">Feedback</text></g>
+<g class="a44"><text x="304" y="122" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">Warm clay sorbs less</text><text x="304" y="139" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">and lets nuclides</text><text x="304" y="156" font-size="13" font-weight="400" fill="#17222b" text-anchor="start">diffuse faster.</text></g>
+<path d="M304 181H450" stroke="#d9d2c3"/>
+<text x="304" y="199" font-size="10.5" font-weight="700" fill="#4f5b64" text-anchor="start" letter-spacing="1">THE INVENTORY</text>
+<g transform="translate(304 209.5)"><circle cx="5.5" cy="5.5" r="4.6" fill="#8b3d73"/></g>
+<text x="320" y="219" font-size="12" font-weight="400" fill="#17222b" text-anchor="start">Parent nuclide</text>
+<g transform="translate(304 225)"><rect width="146" height="7" rx="3.5" fill="#e4dfd4"/><rect class="a46" width="146" height="7" rx="3.5" fill="#8b3d73"/></g>
+<g transform="translate(304 236.5)"><circle cx="5.5" cy="5.5" r="4.6" fill="#17626b"/></g>
+<text x="320" y="246" font-size="12" font-weight="400" fill="#17222b" text-anchor="start">Daughter nuclide</text>
+<g transform="translate(304 252)"><rect width="146" height="7" rx="3.5" fill="#e4dfd4"/><rect class="a47" width="146" height="7" rx="3.5" fill="#17626b"/></g>
+<g transform="translate(304 263.5)"><rect x="1" y="1" width="9" height="9" rx="2" fill="#a34a15"/></g>
+<text x="320" y="273" font-size="12" font-weight="400" fill="#17222b" text-anchor="start">Temperature</text>
+<g transform="translate(304 279)"><rect width="146" height="7" rx="3.5" fill="#e4dfd4"/><rect class="a48" width="146" height="7" rx="3.5" fill="#a34a15"/></g>
+</svg>

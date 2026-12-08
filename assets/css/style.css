@@ -1,0 +1,1000 @@
+/* ==========================================================================
+   GeoMultiphysics — site stylesheet
+   Plain CSS. Nothing is loaded from another host (the Lato font files are in
+   assets/fonts), so pages load fast everywhere, including mainland China.
+
+   Conventions
+   - Mobile-first. The ONLY layout breakpoints are min-width 640px and 900px.
+   - Colours come from the tokens below. Every text/background pair passes
+     WCAG AA (4.5:1) and interactive control borders (--line-strong, focus
+     ring) reach 3:1, in both themes. --line is for decorative separators only.
+   - Figures (.fig-panel) keep a light panel in both themes, because the SVG
+     schematics are drawn for a light background.
+   - Content never depends on JavaScript. <html class="no-js"> is switched to
+     "js" by the inline script in <head>; only then does the nav collapse
+     behind the menu button below 900px.
+   - All links are relative (no leading "/"), so the site works at a domain
+     root, in a sub-folder (GitHub project pages) and from the file system.
+   ========================================================================== */
+
+/* ---------- 0. fonts ---------- */
+/* Lato, the font of the EMERGE Group website, served from this site. Licence: SIL Open
+   Font License 1.1 (assets/fonts/OFL.txt). Latin subset in three weights (400, 700, 900)
+   and one italic, so use only these weights in the rules below. Characters outside the
+   subset (Greek letters, arrows) come from the next font in --sans. */
+@font-face {
+  font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/lato-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lato"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/lato-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/lato-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lato"; font-style: normal; font-weight: 900; font-display: swap;
+  src: url("../fonts/lato-900.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- 1. tokens ---------- */
+:root {
+  color-scheme: light;
+  /* Neutral scheme that follows the EMERGE Group website: white pages, light
+     warm-grey bands, a near-black dark red for headings, banner and footer. */
+  --bg: #ffffff;
+  --band: #f3f1f0;              /* every second section */
+  --surface: #ffffff;
+  --surface-2: #ebe8e7;
+  --ink: #211c1c;
+  --head: #1c0000;              /* headings, brand mark, primary button */
+  --muted: #5b5352;
+  --line: #dcd7d5;              /* decorative separators only */
+  --line-strong: #786e6c;       /* borders of interactive controls (>= 3:1) */
+  --shadow: 0 1px 2px rgba(28, 0, 0, 0.06), 0 6px 24px rgba(28, 0, 0, 0.06);
+
+  --accent: #7a5a12;            /* bronze, from the gold highlight of the EMERGE site */
+  --accent-ink: #ffffff;        /* text on an accent fill */
+  --accent-soft: #f4ecd9;       /* tinted fill for highlight badges */
+  --nav-hover: rgba(183, 153, 81, 0.18);
+  --focus: #7a5a12;
+  --brand-bg: #1c0000;
+
+  /* dark banner (home hero and page heads) and footer */
+  --banner-bg: #1c0000;
+  --banner-ink: #f6f2ef;
+  --banner-muted: #d6cecb;
+  --banner-line: #5a4441;
+  --banner-surface: #331a17;
+  --banner-accent: #e6c877;
+  --contour: rgba(232, 205, 150, 0.11);
+  --glow: rgba(183, 153, 81, 0.20);
+
+  /* one colour per kind of physics (dots on chips, card rules) */
+  --p-flow: #1b6fa8;            /* two-phase flow — blue */
+  --p-solid: #7b5a34;           /* deformable solid, fracture — rock brown */
+  --p-heat: #a34a15;            /* heat — orange */
+  --p-solute: #4b4fa3;          /* solute transport — indigo */
+  --p-decay: #8b3d73;           /* radionuclides — plum */
+  --p-react: #2a7347;           /* geochemistry — green */
+  --p-couple: #4a5560;          /* coupling to another code — slate */
+
+  /* figure panels: identical in both themes */
+  --fig-bg: #fbfaf7;
+  --fig-ink: #17222b;
+  --fig-muted: #4f5b64;
+  --fig-rule: #e4dfd4;
+  --fig-accent: #17626b;
+
+  /* One sans-serif family for text and headings: Lato, as on the EMERGE site (see
+     section 0). The system fonts after it are used until Lato has loaded and for
+     characters it does not have. Monospace for solver names, code and BibTeX. */
+  --sans: Lato, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --head-font: var(--sans);
+  --label: var(--sans);         /* small upper-case labels, kickers and dates */
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --math: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", math;
+
+  --maxw: 1080px;
+  --gutter: 16px;
+  --radius: 14px;
+  --header-h: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141010;
+    --band: #1a1515;
+    --surface: #201a1a;
+    --surface-2: #2c2424;
+    --ink: #ece7e5;
+    --head: #f7f3f0;
+    --muted: #b3a9a6;
+    --line: #372e2d;
+    --line-strong: #8a7d7a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.25);
+    --accent: #e0bf6c;
+    --accent-ink: #1c1203;
+    --accent-soft: #33290f;
+    --nav-hover: rgba(224, 191, 108, 0.14);
+    --focus: #e0bf6c;
+    --brand-bg: #3b2a27;
+    --banner-bg: #1f1312;
+    --banner-ink: #f6f2ef;
+    --banner-muted: #cfc6c3;
+    --banner-line: #55413e;
+    --banner-surface: #33201d;
+    --banner-accent: #e6c877;
+    --contour: rgba(232, 205, 150, 0.08);
+    --glow: rgba(183, 153, 81, 0.14);
+    --p-flow: #6fb4e8;
+    --p-solid: #cf9e6a;
+    --p-heat: #ee8a4c;
+    --p-solute: #9da2f2;
+    --p-decay: #e092c6;
+    --p-react: #6fc48f;
+    --p-couple: #a9b4be;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141010;
+  --band: #1a1515;
+  --surface: #201a1a;
+  --surface-2: #2c2424;
+  --ink: #ece7e5;
+  --head: #f7f3f0;
+  --muted: #b3a9a6;
+  --line: #372e2d;
+  --line-strong: #8a7d7a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.25);
+  --accent: #e0bf6c;
+  --accent-ink: #1c1203;
+  --accent-soft: #33290f;
+  --nav-hover: rgba(224, 191, 108, 0.14);
+  --focus: #e0bf6c;
+  --brand-bg: #3b2a27;
+  --banner-bg: #1f1312;
+  --banner-ink: #f6f2ef;
+  --banner-muted: #cfc6c3;
+  --banner-line: #55413e;
+  --banner-surface: #33201d;
+  --banner-accent: #e6c877;
+  --contour: rgba(232, 205, 150, 0.08);
+  --glow: rgba(183, 153, 81, 0.14);
+  --p-flow: #6fb4e8;
+  --p-solid: #cf9e6a;
+  --p-heat: #ee8a4c;
+  --p-solute: #9da2f2;
+  --p-decay: #e092c6;
+  --p-react: #6fc48f;
+  --p-couple: #a9b4be;
+}
+
+/* ---------- 2. base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 16px;
+}
+.js { scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { max-width: 100%; }
+img { height: auto; }
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+  a:hover { text-decoration-color: currentColor; }
+}
+a:hover { color: var(--accent); }
+h1, h2, h3, h4 {
+  font-family: var(--head-font);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--head);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.1rem, 5.6vw, 3.2rem); }
+h2 { font-size: clamp(1.45rem, 3.1vw, 1.95rem); }
+h3 { font-size: 1.16rem; font-weight: 700; }
+h4 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; }
+b, strong { font-weight: 700; }
+button { font: inherit; color: inherit; }
+code, kbd, samp { font-family: var(--mono); font-size: 0.9em; }
+code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* focus: visible for keyboard users, in both themes */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.skip {
+  position: absolute; left: 12px; top: -120px; z-index: 100;
+  background: var(--ink); color: var(--bg);
+  padding: 10px 16px; border-radius: 8px;
+  font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 12px; color: var(--bg); }
+
+.visually-hidden, .sr-only, #live {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px; border: 0;
+  overflow: hidden; white-space: nowrap;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+}
+
+/* ---------- 3. layout & text utilities ---------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+.kicker {
+  font: 700 0.78rem/1.3 var(--label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.lead { font-size: 1.12rem; line-height: 1.6; }
+.muted { color: var(--muted); }
+.nw { white-space: nowrap; }   /* nuclide names such as Cs-137 stay on one line */
+.small { font-size: 0.9rem; }
+
+.note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  color: var(--ink);
+}
+.note > :last-child { margin-bottom: 0; }
+
+section.section, .section { padding: 44px 0; }
+main > .section:nth-of-type(even) { background: var(--band); }   /* white and grey bands alternate */
+.section-head { margin: 0 0 24px; max-width: 48em; }
+.section-head h2 { margin: 0 0 12px; }
+/* short thick bar under a title, as on the EMERGE site */
+.section-head h2::after, .page-head h1::after {
+  content: "";
+  display: block;
+  width: 64px; height: 6px;
+  margin-top: 14px;
+  background: var(--head);
+}
+.kicker .status { margin-left: 8px; vertical-align: 1px; text-transform: none; }
+.section-head p { color: var(--muted); margin: 0 0 6px; }
+.section-head .more { display: inline-block; margin-top: 4px; }
+.more { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.more:hover { color: var(--accent); }
+.sub-head { margin: 32px 0 14px; }
+.sub-head h3 { margin: 0 0 4px; }
+.sub-head p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 46em; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+
+@media (min-width: 900px) {
+  section.section, .section { padding: 64px 0; }
+  .section-head { margin-bottom: 30px; }
+}
+
+/* ---------- 4. header & navigation ---------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--bg);            /* plain fallback first */
+  border-bottom: 1px solid var(--line);
+}
+.js .site-header { position: -webkit-sticky; position: sticky; top: 0; }
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+  }
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  flex: 1 1 0; min-width: 0;        /* the subtitle wraps before the menu button is pushed down */
+  margin-right: auto;
+  padding: 10px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.brand, .brand:hover { color: var(--head); }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand > span { display: flex; flex-direction: column; min-width: 0; }
+.brand small {
+  display: block;
+  margin-top: 3px;
+  font: 400 0.68rem/1.1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brand-bg { fill: var(--brand-bg); }
+.brand-grain { fill: #cf9e6a; }
+.brand-flow { fill: none; stroke: #8fd0e6; stroke-width: 2.4; stroke-linecap: round; }
+
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.icon-btn svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* theme icon follows the EFFECTIVE theme: moon in light mode, sun in dark mode */
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+}
+
+/* nav: without JS it is always visible and wraps below the brand */
+.menu-btn { display: none; }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  flex-basis: 100%;
+  padding: 0 0 10px;
+}
+.nav a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav a:hover { color: var(--head); background: var(--nav-hover); }
+.nav a[aria-current="page"] { color: var(--head); background: var(--surface-2); font-weight: 700; }
+.no-js .nav { margin-left: -12px; }  /* align link text with the brand */
+.no-js .theme-btn { display: none; }   /* cannot work without JS */
+
+/* with JS, below 900px the nav collapses behind the menu button */
+.js .menu-btn { display: inline-grid; }
+.menu-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.menu-btn .i-close, .menu-btn[aria-expanded="true"] .i-open { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: inline; }
+.js .nav {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 6px 0 14px;
+  border-top: 1px solid var(--line);
+}
+.js .nav.open {
+  display: flex;
+  max-height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+}
+.js .nav a { border-radius: 10px; padding: 10px 12px; }
+.js .nav .theme-btn { align-self: flex-start; margin: 8px 0 0 4px; }
+
+@media (min-width: 900px) {
+  .site-header { position: -webkit-sticky; position: sticky; top: 0; }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+  .site-header .wrap { flex-wrap: nowrap; height: var(--header-h); }
+  .menu-btn, .js .menu-btn { display: none; }
+  .nav, .no-js .nav, .js .nav, .js .nav.open {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-shrink: 0;                 /* the brand's subtitle wraps instead of the links */
+    align-items: center;
+    flex-basis: auto;
+    gap: 2px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  .nav a, .js .nav a { min-height: 40px; padding: 8px 11px; border-radius: 999px; }
+  .nav .theme-btn, .js .nav .theme-btn { margin: 0 0 0 8px; width: 40px; height: 40px; }
+  .brand { padding: 0; flex: 0 1 auto; }
+}
+
+/* ---------- 5. buttons, pills, badges, chips ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 0.95rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--head); border-color: var(--head); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 700 0.8rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+
+/* status of a solver or capability: always text, colour is secondary */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 700 0.74rem/1.3 var(--label);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.status.pub { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.status.early, .status.plan { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* physics chips: a coloured dot plus a label */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chip {
+  --c: var(--muted);
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 10px 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 0.78rem/1.3 var(--sans);
+}
+.chip::before {
+  content: "";
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+/* what this solver adds to its parent: coloured outline and a plus sign */
+.chip.new { border-color: var(--c); }
+.chip.new::after { content: "+"; margin-left: -2px; font-weight: 700; color: var(--c); }
+.flow { --c: var(--p-flow); }
+.solid { --c: var(--p-solid); }
+.heat { --c: var(--p-heat); }
+.solute { --c: var(--p-solute); }
+.decay { --c: var(--p-decay); }
+.react { --c: var(--p-react); }
+.couple { --c: var(--p-couple); }
+
+/* ---------- 6. hero (home) & page heads ---------- */
+.hero, .page-head { position: relative; overflow: hidden; }
+.hero::before, .page-head::before {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--contour);
+  -webkit-mask: url("../img/contours.svg") center / cover no-repeat;
+          mask: url("../img/contours.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+.hero > .wrap, .page-head > .wrap { position: relative; }
+/* Dark banner, like the header image of the EMERGE site. The tokens are set again
+   here, so buttons, links and code inside the banner take the light-on-dark colours. */
+.hero, .page-head {
+  --bg: var(--banner-bg);
+  --ink: var(--banner-ink);
+  --head: #ffffff;
+  --muted: var(--banner-muted);
+  --line: var(--banner-line);
+  --line-strong: #b3a5a1;
+  --surface: var(--banner-surface);
+  --surface-2: var(--banner-surface);
+  --accent: var(--banner-accent);
+  --accent-ink: #1c1203;
+  --focus: var(--banner-accent);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 90% at 88% 0%, var(--glow), transparent 70%),
+    var(--banner-bg);
+}
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 64px; height: 6px;
+  margin-top: 16px;
+  background: var(--banner-accent);
+}
+.page-head h1::after { background: var(--banner-accent); }
+
+.hero { padding: 36px 0 44px; }
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+.hero-text { min-width: 0; max-width: 46rem; }
+.hero h1 { margin: 6px 0 16px; }
+.hero .role { color: var(--muted); font-size: 1.05rem; font-weight: 700; margin: 0 0 18px; }
+.hero .lead { font-size: 1.12rem; max-width: 40em; }
+
+/* concept figure in the hero: numbered markers in the drawing, key below it */
+.concept { margin: 0; }
+.concept svg { display: block; width: 100%; height: auto; }
+.concept figcaption { padding: 12px 14px 14px; }
+.concept .key { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.concept .key li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.concept .key b {
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--fig-ink); color: #fff;
+  font: 700 0.72rem/1 var(--sans);
+}
+/* streamlines drift along the channel; they stand still for reduced motion */
+.concept .stream { stroke-dasharray: 9 7; animation: drift 1.8s linear infinite; }
+@keyframes drift { to { stroke-dashoffset: -32; } }
+
+.page-head { padding: 36px 0 30px; }
+.page-head h1 { font-size: clamp(1.9rem, 4.6vw, 2.7rem); margin: 6px 0 18px; }
+.page-head p { font-size: 1.1rem; max-width: 44em; }
+.page-head p.kicker { font-size: 0.78rem; }
+.page-head > .wrap > :last-child { margin-bottom: 0; }
+
+@media (min-width: 640px) {
+  .hero { padding: 52px 0 52px; }
+  .page-head { padding: 48px 0 36px; }
+  .concept .key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+}
+@media (min-width: 900px) {
+  .hero { padding: 72px 0 68px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 44px; }
+  .page-head { padding: 64px 0 44px; }
+}
+
+/* ---------- 7. cards: principles, capabilities ---------- */
+.grid-3, .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.card {
+  position: relative;
+  padding: 22px 20px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card::before {
+  content: "";
+  position: absolute; left: 20px; right: 20px; top: 0;
+  height: 3px; border-radius: 0 0 3px 3px;
+  background: var(--c, var(--accent));
+}
+.card .num {
+  margin: 0 0 6px;
+  font: 700 0.75rem/1.3 var(--label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c, var(--accent));
+}
+.card h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.card p { font-size: 0.95rem; color: var(--muted); margin: 0 0 12px; }
+.card p.num { color: var(--c, var(--accent)); }
+.card > :last-child { margin-bottom: 0; }
+
+@media (min-width: 640px) {
+  .grid-3, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- 8. lineage timeline, facts, contact ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.timeline li:first-child { border-top: 1px solid var(--line); }
+.timeline time { font: 700 0.85rem/1.65 var(--label); color: var(--accent); }
+.timeline .here { font-weight: 700; }
+
+.contact-grid, .about-grid { display: grid; gap: 32px; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.contact-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.contact-list li > :not(.lbl) { min-width: 0; overflow-wrap: anywhere; flex: 1 1 14em; }
+.contact-list .lbl {
+  flex: 0 0 96px;
+  font: 700 0.75rem/1.6 var(--label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts { list-style: none; margin: 0; padding: 0; }
+.facts li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts li:first-child { border-top: 1px solid var(--line); }
+.facts b { display: block; }
+.facts span { color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 640px) {
+  .timeline li { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 14px 0; }
+}
+@media (min-width: 900px) {
+  .contact-grid, .about-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; }
+}
+
+/* ---------- 9. figures ---------- */
+.fig-panel {
+  margin: 0;
+  background: var(--fig-bg);       /* stays light in both themes */
+  color: var(--fig-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.fig-panel img, .fig-panel > svg { display: block; width: 100%; height: auto; }
+.fig-panel figcaption {
+  border-top: 1px solid var(--fig-rule);
+  color: var(--fig-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.fig-panel a { color: var(--fig-ink); }
+.fig-panel a:hover { color: var(--fig-accent); }
+.fig-panel :focus-visible { outline-color: var(--fig-accent); }
+.fig-panel video { display: block; width: 100%; height: auto; background: var(--fig-bg); }
+.fig-panel video:focus-visible { outline-offset: -4px; }   /* the panel clips an outer ring */
+.fig-panel h1, .fig-panel h2, .fig-panel h3, .fig-panel h4 { color: var(--fig-ink); }
+
+/* simulations: a figure or an animation with its text.
+   Side by side on wide screens; .wide (multi-panel animations) puts the text below. */
+.sim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 32px; }
+.sim:last-child { margin-bottom: 0; }
+.sim-text > :last-child { margin-bottom: 0; }
+.sim-text .num {
+  margin: 0 0 6px;
+  font: 700 0.75rem/1.3 var(--label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c, var(--accent));
+}
+.sim-text h3, .sim-text h4 { margin: 0 0 8px; font-size: 1.16rem; }
+.sim-text p { font-size: 0.97rem; color: var(--muted); margin: 0 0 10px; max-width: 46em; }
+.sim-group {
+  margin: 40px 0 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font: 700 0.8rem/1.3 var(--label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .sim { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 44px; }
+  .sim.wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sim-group { margin-top: 52px; }
+}
+
+/* ---------- 9b. theory: text and equations ----------
+   Formulas are MathML written by tools/make_math.py from the data-tex attributes.
+   Browsers draw them with a system mathematics font; no script or web font. */
+math { font-family: var(--math); }
+.m { white-space: nowrap; }
+.prose { max-width: 52em; }
+.prose > h3 { margin: 32px 0 8px; }
+.prose > :last-child { margin-bottom: 0; }
+.eq {
+  display: flex; flex-direction: column; gap: 2px;
+  margin: 14px 0 18px;
+  padding: 14px 12px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c, var(--line-strong));
+  border-radius: 0 10px 10px 0;
+  overflow-x: auto;                 /* last resort: a formula wider than the box scrolls inside it */
+}
+.eq math { margin: 0; font-size: 0.95em; }
+.eq mtd { padding-top: 0.28em; padding-bottom: 0.28em; }   /* air between the rows of a multi-line formula */
+.eq-no { align-self: flex-end; color: var(--muted); font-size: 0.85rem; }
+/* A wide formula has two layouts: .eq-narrow (more line breaks) below 900px, .eq-wide above.
+   Each is only ever hidden, never re-shown, so the browser's own display value for <math> stays. */
+@media (max-width: 899.98px) {
+  .eq-wide { display: none; }
+}
+@media (min-width: 900px) {
+  .eq { flex-direction: row; align-items: center; gap: 16px; padding: 16px; }
+  .eq math { flex: 1 0 auto; font-size: 1.05em; }
+  .eq-no { align-self: center; font-size: 0.9rem; }
+  .eq-narrow { display: none; }
+}
+ul.terms { margin: 0 0 1em; padding: 0; list-style: none; display: grid; gap: 8px; }
+ul.terms li { padding-left: 14px; border-left: 2px solid var(--c, var(--line-strong)); font-size: 0.97rem; color: var(--muted); }
+ul.terms b { color: var(--ink); }
+
+/* "Relevant publications" under a topic, as on the EMERGE research page */
+.rel { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rel h3 {
+  margin: 0 0 8px;
+  font: 700 0.8rem/1.3 var(--label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rel ul { margin: 0; padding-left: 1.2em; font-size: 0.95rem; color: var(--muted); }
+.rel li { margin: 0 0 4px; }
+.rel a { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+dl.symbols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; margin: 0; }
+dl.symbols > div {
+  display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+dl.symbols dt { min-width: 0; }
+dl.symbols dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 900px) {
+  dl.symbols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 10. solver family ---------- */
+/* compact list on the home page: name | what it adds | status */
+.fam { list-style: none; margin: 0; padding: 0; }
+.fam li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fam li:first-child { border-top: 1px solid var(--line); }
+.fam .adds { grid-column: 1 / -1; grid-row: 2; color: var(--muted); font-size: 0.95rem; }
+.fam .status { grid-column: 2; grid-row: 1; justify-self: end; }
+.sname {
+  font: 700 1.02rem/1.4 var(--mono);
+  background: none; padding: 0;
+  letter-spacing: -0.01em;
+}
+.fam a { text-decoration: none; }
+.fam a:hover .sname { text-decoration: underline; }
+
+@media (min-width: 640px) {
+  .fam li { grid-template-columns: 240px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+  .fam .adds, .fam .status { grid-column: auto; grid-row: auto; }
+}
+
+/* naming rule box */
+.naming {
+  display: grid; gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.naming .pattern { margin: 0; font: 700 1.05rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.naming .pattern span { color: var(--accent); }
+.naming p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 900px) {
+  .naming { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: 28px; }
+}
+
+/* solver cards on the solvers page, in the order they build on each other */
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.solver {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.solver-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 10px; }
+.solver-head h3 { margin: 0; font: 700 1.3rem/1.3 var(--mono); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.solver-head .slong { margin: 0; color: var(--muted); font: 0.84rem/1.4 var(--mono); overflow-wrap: anywhere; flex: 1 1 12em; }
+.solver-sum { margin: 0 0 14px; max-width: 52em; }
+.solver .chips { margin: 0 0 14px; }
+dl.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 14px;
+  margin: 0;
+  font-size: 0.93rem;
+}
+dl.meta dt {
+  font: 700 0.72rem/1.95 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+dl.meta dd { margin: 0 0 8px; min-width: 0; }
+dl.meta dd:last-child { margin-bottom: 0; }
+.solver.minor { box-shadow: none; border-style: dashed; border-color: var(--line-strong); }
+.solver.minor .solver-head h3 { font-size: 1.1rem; }
+.solver.minor .solver-sum { margin-bottom: 0; color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 640px) {
+  dl.meta { grid-template-columns: max-content minmax(0, 1fr); row-gap: 6px; }
+  dl.meta dd { margin-bottom: 0; }
+  .solver { padding: 24px; }
+}
+
+/* chip legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+
+/* ---------- 11. publications ---------- */
+ol.pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+ol.pubs > li {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.pub-venue { margin: 0 0 4px; font: 400 0.9rem/1.45 var(--sans); color: var(--muted); }
+.pub-title { font: 700 1.08rem/1.4 var(--head-font); color: var(--head); margin: 0 0 6px; }
+.pub-title a { text-decoration: none; }
+.pub-title a:hover { text-decoration: underline; }
+.pub-authors { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
+.pub-role { margin: 0 0 10px; font-size: 0.97rem; }
+.pub-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+
+/* BibTeX disclosure: native <details>, works without JS */
+details.bib { flex: 1 1 auto; min-width: 0; }
+details.bib > summary { list-style: none; }
+details.bib > summary::-webkit-details-marker { display: none; }
+details.bib > summary::marker { content: ""; }
+details.bib > summary::after {
+  content: "";
+  width: 0; height: 0;
+  margin-left: 2px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.15s ease;
+}
+details.bib[open] > summary::after { transform: rotate(180deg); }
+details.bib pre, pre.code {
+  margin: 10px 0 8px;
+  padding: 12px 14px;
+  max-height: 24em;
+  overflow: auto;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 0.8rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -moz-tab-size: 2; tab-size: 2;
+}
+.no-js .copy-btn { display: none; }   /* copying needs JS; the text can still be selected */
+
+/* ---------- 12. lists with diamond bullets ---------- */
+ul.items { margin: 0 0 4px; padding: 0; list-style: none; }
+ul.items > li { position: relative; padding: 0 0 10px 22px; }
+ul.items > li::before {
+  content: "";
+  position: absolute; left: 2px; top: 0.62em;
+  width: 9px; height: 9px;
+  border-radius: 2px;
+  background: var(--c, var(--accent));
+  transform: rotate(45deg);
+}
+
+/* ---------- 13. footer ---------- */
+.site-footer {
+  padding: 34px 0 40px;
+  background: var(--banner-bg);
+  color: var(--banner-muted);
+  font-size: 0.88rem;
+}
+.site-footer .wrap { display: grid; gap: 10px; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--banner-ink); }
+.site-footer a:hover { color: var(--banner-accent); }
+.site-footer :focus-visible { outline-color: var(--banner-accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: inline-block; padding: 6px 0; }
+.site-footer .legal, .site-footer .updated { font-size: 0.82rem; }
+
+@media (min-width: 900px) {
+  .site-footer .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+  .site-footer .legal, .site-footer .updated { grid-column: 1 / -1; }
+}
+
+/* ---------- 14. 404 ---------- */
+.notfound .cta { margin-top: 28px; }
+
+/* ---------- 15. reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .concept .stream { animation: none; }
+}
+
+/* ---------- 16. print ---------- */
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #f3f3f3;
+    --ink: #000000; --muted: #333333; --line: #cccccc; --line-strong: #999999;
+    --accent: #000000; --accent-soft: #ffffff; --shadow: none;
+  }
+  body { font-size: 11pt; line-height: 1.45; background: #fff; color: #000; }
+  .skip, .site-header, .menu-btn, .theme-btn, .copy-btn, #live { display: none !important; }
+  .hero::before, .page-head::before { display: none; }
+  .hero, .page-head { background: none; }
+  .hero, .page-head, .section { padding: 12pt 0; }
+  .wrap { max-width: none; padding: 0; }
+  a { color: #000; text-decoration: underline; }
+  main a[href^="http"]:not(.pill)::after {
+    content: " <" attr(href) ">";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  .card, .solver, ol.pubs > li, .fig-panel, .note, .naming {
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .concept .stream { animation: none; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  details.bib:not([open]) { display: none; }
+  .site-footer { border-top: 1px solid #ccc; padding: 8pt 0 0; }
+}

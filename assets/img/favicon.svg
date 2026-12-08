@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="t">
+  <title id="t">GeoMultiphysics</title>
+  <rect width="32" height="32" rx="8" fill="#1c0000"/>
+  <circle cx="10" cy="10.5" r="4.6" fill="#cf9e6a"/>
+  <circle cx="22.5" cy="11.5" r="3.8" fill="#cf9e6a"/>
+  <circle cx="13.5" cy="24" r="4.2" fill="#cf9e6a"/>
+  <path d="M3 18.5C8 15.5 11 19 16 18S23.5 19.5 29 17.5" fill="none" stroke="#8fd0e6" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

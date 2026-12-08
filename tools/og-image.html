@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Link-preview image (1200 x 630)</title>
+  <!--
+    Source of assets/img/og-image.png, the picture shown when a page of the site is shared.
+    It takes the concept figure from index.html, so serve the site folder first
+    (python -m http.server 8766) and open http://localhost:8766/tools/og-image.html.
+    To write the PNG with Microsoft Edge (Chrome takes the same options):
+      msedge --headless=new --hide-scrollbars --force-device-scale-factor=1
+             --window-size=1200,630 --virtual-time-budget=4000
+             --screenshot=assets/img/og-image.png http://localhost:8766/tools/og-image.html
+  -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--banner-bg); }
+    .og { box-sizing: border-box; width: 1200px; height: 630px; padding: 0; display: flex; align-items: center; }
+    .og > .wrap { box-sizing: border-box; width: 1200px; max-width: none; margin: 0; padding: 0 64px 0 72px;
+                  display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 48px; align-items: center; }
+    .og .mark { width: 72px; height: 72px; display: block; margin-bottom: 26px; }
+    .og .kicker { font-size: 19px; margin: 0 0 10px; }
+    .og h1 { font-size: 74px; line-height: 1.02; margin: 0 0 22px; }
+    .og h1::after { width: 96px; height: 7px; margin-top: 22px; }
+    .og .role { font-size: 28px; line-height: 1.3; font-weight: 700; color: var(--banner-ink); margin: 0 0 22px; }
+    .og .group { font-size: 21px; color: var(--banner-muted); margin: 0; }
+    .og figure { margin: 0; padding: 14px; }
+    .og figure svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <section class="og hero">
+    <div class="wrap">
+      <div>
+        <img class="mark" src="../assets/img/favicon.svg" alt="">
+        <p class="kicker">Flow · Heat · Transport · Deformation</p>
+        <h1>GeoMultiphysics</h1>
+        <p class="role">Darcy–Brinkman–Biot solvers for coupled multiphysics in deformable porous media</p>
+        <p class="group">EMERGE Group · Nanyang Technological University, Singapore</p>
+      </div>
+      <figure class="fig-panel" id="fig"></figure>
+    </div>
+  </section>
+  <script>
+    fetch("../index.html").then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, "text/html");
+      var svg = doc.querySelector("figure.concept svg");
+      if (svg) document.getElementById("fig").appendChild(document.importNode(svg, true));
+    });
+  </script>
+</body>
+</html>

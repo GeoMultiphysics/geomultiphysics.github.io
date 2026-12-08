@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulations | GeoMultiphysics</title>
+  <meta name="description" content="Animations and figures from the GeoMultiphysics solvers: PFAS in unsaturated soils with DBBSolute, and radionuclides with decay heat in clay with DBBRad.">
+  <meta property="og:site_name" content="GeoMultiphysics">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulations | GeoMultiphysics">
+  <meta property="og:description" content="What two solvers in development compute, as mechanism animations with two first results each: PFAS in unsaturated soils and radionuclides with decay heat in clay.">
+  <meta property="og:url" content="https://geomultiphysics.github.io/simulations.html">
+  <meta property="og:image" content="https://geomultiphysics.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GeoMultiphysics: Darcy–Brinkman–Biot solvers for coupled multiphysics in deformable porous media">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://geomultiphysics.github.io/simulations.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="GeoMultiphysics — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="brand-bg"/><circle cx="10" cy="10.5" r="4.6" class="brand-grain"/><circle cx="22.5" cy="11.5" r="3.8" class="brand-grain"/><circle cx="13.5" cy="24" r="4.2" class="brand-grain"/><path d="M3 18.5C8 15.5 11 19 16 18S23.5 19.5 29 17.5" class="brand-flow"/></svg>
+      <span>GeoMultiphysics<small>EMERGE Group · Nanyang Technological University</small></span>
+    </a>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="solvers.html">Solvers</a>
+      <a href="theory.html">Theory</a>
+      <a href="simulations.html" aria-current="page">Simulations</a>
+      <a href="code.html">Code</a>
+      <a href="publications.html">Publications</a>
+      <a href="index.html#team">Team</a>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="kicker">Simulations</p>
+      <h1 id="page-title">Simulations</h1>
+      <p>What two solvers in development compute, and two first results of each: <code>DBBSolute</code> for per- and polyfluoroalkyl substances (PFAS) in unsaturated soils, and <code>DBBRad</code> for radionuclides and their decay heat in clay.</p>
+      <ul class="cta">
+        <li><a class="btn primary" href="#dbbsolute">PFAS · DBBSolute</a></li>
+        <li><a class="btn" href="#dbbrad">Radionuclides · DBBRad</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Status of this material">
+    <div class="wrap">
+      <div class="note">
+        <p><strong>Work in progress.</strong> Both solvers are in development and their papers are in preparation, so figures and numbers on this page may still change. The page shows a selection: the papers will give the full verification, the demonstrations and the applications. The <code>DBBSolute</code> material was presented at the <a href="publications.html#talk-people2026">PEOPLE 2026 Virtual Conference</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DBBSolute: PFAS ===== -->
+  <section class="section" id="dbbsolute" aria-labelledby="dbbsolute-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">DBBSolute</p>
+        <h2 id="dbbsolute-title">PFAS in unsaturated, deformable soils</h2>
+        <p>The pores of an unsaturated soil hold water and air. Many PFAS are surfactants, so they gather at the air–water interfaces. Rain shrinks these interfaces and releases PFAS, and drainage restores them. How much PFAS leaches therefore depends on how water and air move.</p>
+        <a class="more" href="theory.html#solute">The equations →</a>
+      </div>
+
+      <article class="sim solute" id="sim-pfas-mechanism">
+        <figure class="fig-panel">
+          <img src="assets/img/mech-pfas.svg" width="920" height="600" alt="Animated sketch of one pore between soil grains. In a dry spell an air pocket fills most of the pore and PFAS molecules line the air–water interface. During rain, water flows down through the pore, the air pocket shrinks, and the PFAS from the lost interface is carried away through the throat below. During drainage the air pocket grows again and PFAS arriving from above attaches to the new interface. Bars show the PFAS at the interface falling during rain and the dissolved PFAS rising.">
+        </figure>
+        <div class="sim-text">
+          <p class="num">Mechanism</p>
+          <h3>Rain releases what the interfaces hold</h3>
+          <p>One pore of an unsaturated soil, through a dry spell, a rain and the drainage that follows. In the dry soil the air–water interface is large, and most of the PFAS sits on it. Rain fills the pore, the interface shrinks, and the PFAS it held goes into the water and moves down with it. When the pore drains, the interface forms again and takes up PFAS that arrives from above.</p>
+          <p><code>DBBSolute</code> writes one mass balance for the three stores of PFAS: dissolved in the pore water, sorbed on the grains, and adsorbed at the air–water interfaces. Porosity, saturation and interfacial area stay inside the time derivative, so PFAS mass is conserved while the soil wets, drains and deforms.</p>
+          <p>The bars show where the PFAS is at each moment. This is a sketch of the mechanism, not a simulation result.</p>
+        </div>
+      </article>
+
+      <h3 class="sim-group">Validation and application</h3>
+
+      <article class="sim wide solute" id="sim-pfas-tank">
+        <figure class="fig-panel">
+          <video controls muted loop playsinline preload="none" data-autoplay poster="assets/sim/pfas-tank.jpg" width="1440" height="582" aria-label="Animation: a salt-water wedge advances under fresh water and then recedes">
+            <source src="assets/sim/pfas-tank.mp4" type="video/mp4">
+            <a href="assets/sim/pfas-tank.mp4">Download the animation (MP4)</a>
+          </video>
+        </figure>
+        <div class="sim-text">
+          <p class="num">Validation</p>
+          <h4>Salt-water wedge in a laboratory tank</h4>
+          <p>Salt water pushes in under fresh water as a wedge, then recedes when the fresh-water head rises. This tests flow and transport, not PFAS storage. The black line is the solver, the circles are the interface measured by <a href="https://doi.org/10.1029/2006WR005151" rel="noopener">Goswami and Clement (2007)</a>, and the dashed line is the U.S. Geological Survey code SEAWAT on the same grid. Nothing is fitted. Over nine data sets, the tip of the wedge lies on average 0.8 cm from the measured one.</p>
+          <p>The storage of PFAS on grains and at interfaces is checked separately against exact solutions. The paper will report those checks.</p>
+        </div>
+      </article>
+
+      <article class="sim solute" id="sim-pfas-fill">
+        <figure class="fig-panel">
+          <video controls muted loop playsinline preload="none" data-autoplay poster="assets/sim/pfas-fills.jpg" width="1280" height="796" aria-label="Animation: PFOA moves down five sand-fill columns over six years; a number under each column gives the share that has passed the water table">
+            <source src="assets/sim/pfas-fills.mp4" type="video/mp4">
+            <a href="assets/sim/pfas-fills.mp4">Download the animation (MP4)</a>
+          </video>
+        </figure>
+        <div class="sim-text">
+          <p class="num">Scenario</p>
+          <h4>Sand fill under Singapore rainfall</h4>
+          <p>A scenario, not a real site. PFOA (perfluorooctanoic acid, one of the PFAS) starts in the top 0.3 m of five sand fills: uniform sand, a fine layer, fine lenses, a layer with a gap, and a coarse channel. The water table is 2.8 m deep. The daily rainfall of 2024, averaged over the rain gauges of the National Environment Agency of Singapore (<a href="https://data.gov.sg/datasets/d_a0b69d3e02576a1fd0ab673e71f83507/view" rel="noopener">data.gov.sg</a>), is repeated every year, and 40% of it is assumed to infiltrate.</p>
+          <p>The number under each column is the share of PFOA that has passed the water table. Half has passed after about 3.3 years, and the structure of the fill changes this time by less than 5%. Under this rainfall the coarse channel stays almost dry: it acts as a capillary barrier, not as a fast path.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== DBBRad: radionuclides ===== -->
+  <section class="section" id="dbbrad" aria-labelledby="dbbrad-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">DBBRad</p>
+        <h2 id="dbbrad-title">Radionuclides and their decay heat in clay</h2>
+        <p>A buried radioactive source heats the clay that holds it. Warming weakens sorption and speeds up diffusion of the same inventory. The source makes the heat that can then move it, so <code>DBBRad</code> computes transport and heat from the same inventory.</p>
+        <a class="more" href="theory.html#radionuclides">The equations →</a>
+      </div>
+
+      <article class="sim decay" id="sim-rad-mechanism">
+        <figure class="fig-panel">
+          <img src="assets/img/mech-rad.svg" width="920" height="600" loading="lazy" alt="Animated sketch of a waste package in clay, in four steps. Nuclides leave the package and spread into the clay, and some of them sorb on it. Dissolved and sorbed nuclides alike turn from parent into daughter. The decays warm the clay around the package and send out gamma radiation. In the warm clay two sorbed nuclides come free and the dissolved ones spread further. Bars show the parent falling, the daughter rising and the temperature rising.">
+        </figure>
+        <div class="sim-text">
+          <p class="num">Mechanism</p>
+          <h3>The source makes the heat that moves it</h3>
+          <p>A waste package in clay, in four steps. Nuclides leave the package and diffuse into the clay, where part of them sorbs. Dissolved or sorbed, every atom decays, and daughters grow in. Each decay releases heat, and many decays also emit γ radiation, so the clay warms where the inventory is. Warm clay sorbs less and lets nuclides diffuse faster, so the heat changes where its own source goes.</p>
+          <p><code>DBBRad</code> computes the decay chains, the in-growth of daughters, the decay heat and the γ dose from one inventory: the total amount of each nuclide, wherever it is held. Only the dissolved part moves. The temperature acts back on sorption and on diffusion within the same solve, and the inventory stays conserved when heating desorbs nuclides.</p>
+          <p>This is a sketch of the mechanism, not a simulation result.</p>
+        </div>
+      </article>
+
+      <h3 class="sim-group">Verification and validation</h3>
+
+      <article class="sim wide decay" id="sim-rad-column">
+        <figure class="fig-panel">
+          <video controls muted loop playsinline preload="none" data-autoplay poster="assets/sim/rad-column.jpg" width="1440" height="456" aria-label="Animation: concentration profiles of the Cs-137 and Sr-90 decay chains, and of heat, temperature and dose rate, along a five-metre column over forty years">
+            <source src="assets/sim/rad-column.mp4" type="video/mp4">
+            <a href="assets/sim/rad-column.mp4">Download the animation (MP4)</a>
+          </video>
+        </figure>
+        <div class="sim-text">
+          <p class="num">Verification</p>
+          <h4>One column checks every nuclide, the heat and the dose</h4>
+          <p>A flow-through column 5 m long, followed for 40 years. <span class="nw">Cs-137</span> decays through <span class="nw">Ba-137m</span> to stable <span class="nw">Ba-137</span>, and <span class="nw">Sr-90</span> through <span class="nw">Y-90</span> to stable <span class="nw">Zr-90</span>. In the first two panels, solid lines are the solver, symbols are exact or independent reference solutions, and dashed lines are the dissolved-plus-sorbed inventory. The third panel shows the heat, the temperature rise and the dose rate that this inventory produces, each divided by its maximum.</p>
+        </div>
+      </article>
+
+      <article class="sim decay" id="sim-rad-febex">
+        <figure class="fig-panel">
+          <video controls muted loop playsinline preload="none" data-autoplay poster="assets/sim/rad-febex.jpg" width="1280" height="658" aria-label="Animation: simulated and measured maps of temperature and relative humidity around two heaters in a bentonite barrier over about two thousand days">
+            <source src="assets/sim/rad-febex.mp4" type="video/mp4">
+            <a href="assets/sim/rad-febex.mp4">Download the animation (MP4)</a>
+          </video>
+        </figure>
+        <div class="sim-text">
+          <p class="num">Validation</p>
+          <h4>Heating and hydration of a bentonite barrier</h4>
+          <p>The FEBEX (Full-scale Engineered Barriers Experiment) mock-up is a near-full-scale test: two heaters at 100 °C inside compacted bentonite, in a steel vessel 6 m long that supplies water at its wall. In each map the upper half is the simulation and the lower half is the map measured by <a href="https://revistas.ucm.es/index.php/JIGE/article/view/JIGE0606220259A" rel="noopener">Martín et al. (2006)</a>, mirrored. Top: temperature. Bottom: relative humidity.</p>
+          <p>The model is calibrated on the early maps and tested on the later ones. Humidity uses an optional unsaturated module that is not coupled to nuclide transport.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 GeoMultiphysics · <a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a>, School of Civil and Environmental Engineering, Nanyang Technological University, Singapore</p>
+    <ul class="footer-links">
+      <li><a href="solvers.html">Solvers</a></li>
+      <li><a href="theory.html">Theory</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="code.html">Code</a></li>
+      <li><a href="publications.html">Publications</a></li>
+    </ul>
+    <p class="legal">GeoMultiphysics is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.</p>
+    <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>

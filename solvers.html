@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solvers | GeoMultiphysics</title>
+  <meta name="description" content="The GeoMultiphysics solver family: Darcy–Brinkman–Biot solvers for heat, solutes, radionuclides, geochemistry and fracture in porous media, with what each one adds and its status.">
+  <meta property="og:site_name" content="GeoMultiphysics">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solvers | GeoMultiphysics">
+  <meta property="og:description" content="The Darcy–Brinkman–Biot solver family: what each solver adds, what it is used for and its status.">
+  <meta property="og:url" content="https://geomultiphysics.github.io/solvers.html">
+  <meta property="og:image" content="https://geomultiphysics.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GeoMultiphysics: Darcy–Brinkman–Biot solvers for coupled multiphysics in deformable porous media">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://geomultiphysics.github.io/solvers.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="GeoMultiphysics — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="brand-bg"/><circle cx="10" cy="10.5" r="4.6" class="brand-grain"/><circle cx="22.5" cy="11.5" r="3.8" class="brand-grain"/><circle cx="13.5" cy="24" r="4.2" class="brand-grain"/><path d="M3 18.5C8 15.5 11 19 16 18S23.5 19.5 29 17.5" class="brand-flow"/></svg>
+      <span>GeoMultiphysics<small>EMERGE Group · Nanyang Technological University</small></span>
+    </a>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="solvers.html" aria-current="page">Solvers</a>
+      <a href="theory.html">Theory</a>
+      <a href="simulations.html">Simulations</a>
+      <a href="code.html">Code</a>
+      <a href="publications.html">Publications</a>
+      <a href="index.html#team">Team</a>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="kicker">Solvers</p>
+      <h1 id="page-title">The solver family</h1>
+      <p>Every solver shares the Darcy–Brinkman–Biot core: two-phase flow through open and microporous regions, around a solid that can deform. Each one then adds the physics a class of problems needs. They are listed in the order in which they build on each other.</p>
+    </div>
+  </section>
+
+  <!-- ===== Naming and key ===== -->
+  <section class="section" id="naming" aria-labelledby="naming-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Names</p>
+        <h2 id="naming-title">How the solvers are named</h2>
+      </div>
+      <div class="naming">
+        <p class="pattern">DBB<span>&lt;Feature&gt;</span>[-<span>&lt;CoupledCode&gt;</span>]</p>
+        <p><b>DBB</b> stands for Darcy–Brinkman–Biot. The feature names the physics the solver adds, such as <code>Solute</code> or <code>Rad</code>. A suffix names a second code when the coupling with that code is what the solver adds, such as <code>MOOSE</code>. The long form spells it out: <code>DarcyBrinkmanBiotRad-MOOSE</code>.</p>
+      </div>
+
+      <div class="sub-head">
+        <h3>Key to the physics tags</h3>
+        <p>Each solver card lists its physics. A tag with a coloured outline and a plus sign marks what that solver adds to the one it builds on.</p>
+      </div>
+      <ul class="legend">
+        <li class="chip flow">Two-phase flow</li>
+        <li class="chip solid">Deformable solid</li>
+        <li class="chip heat">Heat</li>
+        <li class="chip solute">Solute transport</li>
+        <li class="chip decay">Radionuclides</li>
+        <li class="chip react">Geochemistry</li>
+        <li class="chip couple">Coupled code</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Main line ===== -->
+  <section class="section" id="family" aria-labelledby="family-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Main line</p>
+        <h2 id="family-title">Base solver and extensions</h2>
+        <p>The base solver is published and its source code is public. The extensions are in development in the EMERGE Group.</p>
+      </div>
+
+      <ol class="ladder">
+
+        <li class="solver" id="dbbthermal">
+          <div class="solver-head">
+            <h3>DBBThermal</h3>
+            <p class="slong">DarcyBrinkmanBiotThermal</p>
+            <span class="status pub">Published · code public</span>
+          </div>
+          <p class="solver-sum">The base solver of the family. It extends the two-phase Darcy–Brinkman–Biot framework to non-isothermal conditions, so heat transport is solved together with flow in open and microporous regions and with deformation of the solid. It was published by Zheng and Bourg (2025) and released as <code>hybridBiotThermalInterFoam</code>.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip solid">Deformable solid</li>
+            <li class="chip heat new">Heat</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><code>hybridBiotInterFoam</code> (<a href="publications.html#carrillo2019">Carrillo &amp; Bourg, 2019</a>; <a href="publications.html#carrillo2021wrr">2021</a>)</dd>
+            <dt>Reference</dt>
+            <dd><a href="publications.html#zheng2025">Zheng &amp; Bourg (2025), <i>Water Resources Research</i> 61(12), e2025WR041300</a></dd>
+            <dt>Source code</dt>
+            <dd><a href="https://github.com/xiaojinz/hybridBiotThermalInterFoam" rel="noopener">github.com/xiaojinz/hybridBiotThermalInterFoam</a></dd>
+            <dt>Theory</dt>
+            <dd><a href="theory.html#framework">Framework</a> and <a href="theory.html#heat">energy equation</a></dd>
+          </dl>
+        </li>
+
+        <li class="solver" id="dbbsolute">
+          <div class="solver-head">
+            <h3>DBBSolute</h3>
+            <p class="slong">DarcyBrinkmanBiotSolute</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Adds a conservative, single-field advection–diffusion–adsorption equation for dissolved species. One mass balance covers the three stores of the solute: dissolved in the pore water, sorbed on the solid, and adsorbed at air–water interfaces. It is written for the retention and leaching of per- and polyfluoroalkyl substances (PFAS) in unsaturated soils that wet, drain and deform.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip solid">Deformable solid</li>
+            <li class="chip heat">Heat</li>
+            <li class="chip solute new">Solute transport</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><a href="#dbbthermal"><code>DBBThermal</code></a></dd>
+            <dt>Platform</dt>
+            <dd>OpenFOAM 9</dd>
+            <dt>Application</dt>
+            <dd>PFAS retention and leaching in unsaturated, deformable soils</dd>
+            <dt>Presented</dt>
+            <dd><a href="publications.html#talk-people2026">PEOPLE 2026 Virtual Conference</a>, November 2026. Manuscript in preparation.</dd>
+            <dt>Theory</dt>
+            <dd><a href="theory.html#solute">Mass balance with three stores</a></dd>
+            <dt>Simulations</dt>
+            <dd><a href="simulations.html#dbbsolute">Mechanism, a laboratory validation and a sand-fill scenario</a></dd>
+          </dl>
+        </li>
+
+        <li class="solver" id="dbbrad">
+          <div class="solver-head">
+            <h3>DBBRad</h3>
+            <p class="slong">DarcyBrinkmanBiotRad</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Adds radionuclides: transport of several nuclides with decay chains and in-growth, sorption, the heat released by decay and a γ dose rate. Decay, heat and dose are all computed from one inventory, the total amount of each nuclide wherever it is held, and the temperature acts back on diffusion and sorption. It is designed for non-isothermal radionuclide transport in deformable porous media. The verification cases and scenarios so far are for water-saturated ground.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip solid">Deformable solid</li>
+            <li class="chip heat">Heat</li>
+            <li class="chip solute">Solute transport</li>
+            <li class="chip decay new">Radionuclides</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><a href="#dbbsolute"><code>DBBSolute</code></a></dd>
+            <dt>Platform</dt>
+            <dd>OpenFOAM 9</dd>
+            <dt>Application</dt>
+            <dd>Burial of radioactive-waste packages and the repository near field</dd>
+            <dt>Status</dt>
+            <dd>Manuscript in preparation.</dd>
+            <dt>Theory</dt>
+            <dd><a href="theory.html#radionuclides">Inventory balance, decay heat and dose</a></dd>
+            <dt>Simulations</dt>
+            <dd><a href="simulations.html#dbbrad">Mechanism, a verification column and a heater-test validation</a></dd>
+          </dl>
+        </li>
+
+        <li class="solver" id="dbbrad-moose">
+          <div class="solver-head">
+            <h3>DBBRad-MOOSE</h3>
+            <p class="slong">DarcyBrinkmanBiotRad-MOOSE</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Couples <code>DBBRad</code> with the finite-element framework MOOSE. The DBB solver supplies flow and temperature, and MOOSE computes the mechanical response of engineered structures, such as the long-term creep of concrete liners.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip heat">Heat</li>
+            <li class="chip decay">Radionuclides</li>
+            <li class="chip couple new">MOOSE: creep mechanics</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><a href="#dbbrad"><code>DBBRad</code></a></dd>
+            <dt>Platform</dt>
+            <dd>OpenFOAM 9 and MOOSE</dd>
+            <dt>Application</dt>
+            <dd>Creep of concrete liners in radioactive-waste disposal</dd>
+            <dt>Status</dt>
+            <dd>Manuscript in preparation.</dd>
+          </dl>
+        </li>
+
+        <li class="solver" id="dbbreactive">
+          <div class="solver-head">
+            <h3>DBBReactive</h3>
+            <p class="slong">DarcyBrinkmanBiotReactive</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Adds geochemistry: gas–water flow with reactive solute transport, PHREEQC geochemistry with mineral kinetics, alteration of clay by the fluid, and continuum damage of the rock.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip solid">Deformable solid</li>
+            <li class="chip heat">Heat</li>
+            <li class="chip solute">Solute transport</li>
+            <li class="chip react new">Geochemistry</li>
+            <li class="chip solid new">Rock damage</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><a href="#dbbrad-moose"><code>DBBRad-MOOSE</code></a> (mechanics) and <a href="#dbbsolute"><code>DBBSolute</code></a> (transport equation)</dd>
+            <dt>Platform</dt>
+            <dd>OpenFOAM 9, PHREEQC and MOOSE</dd>
+            <dt>Application</dt>
+            <dd>Fluid injection that opens and reactivates faults in clay shale, and self-sealing by mineral reaction</dd>
+            <dt>Status</dt>
+            <dd>Manuscript in preparation.</dd>
+          </dl>
+        </li>
+
+        <li class="solver" id="dbbradfracture-moose">
+          <div class="solver-head">
+            <h3>DBBRadFracture-MOOSE</h3>
+            <p class="slong">DarcyBrinkmanBiotRadFracture-MOOSE</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Brings <code>DBBRad-MOOSE</code> and <code>DBBReactive</code> together, with fracture mechanics in MOOSE. It is built to study whether decay heat can start fractures in a granite–bentonite near field.</p>
+          <ul class="chips">
+            <li class="chip flow">Two-phase flow</li>
+            <li class="chip heat">Heat</li>
+            <li class="chip decay">Radionuclides</li>
+            <li class="chip react">Geochemistry</li>
+            <li class="chip couple new">MOOSE: fracture mechanics</li>
+          </ul>
+          <dl class="meta">
+            <dt>Builds on</dt>
+            <dd><a href="#dbbrad-moose"><code>DBBRad-MOOSE</code></a> and <a href="#dbbreactive"><code>DBBReactive</code></a></dd>
+            <dt>Platform</dt>
+            <dd>OpenFOAM 9 and MOOSE</dd>
+            <dt>Application</dt>
+            <dd>Heat-driven fracture in the near field of a radioactive-waste repository</dd>
+            <dt>Status</dt>
+            <dd>In development.</dd>
+          </dl>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Early stage ===== -->
+  <section class="section" id="early" aria-labelledby="early-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Further members</p>
+        <h2 id="early-title">Solvers at an earlier stage</h2>
+        <p>These members of the family are at an earlier stage than the main line.</p>
+      </div>
+      <ol class="ladder">
+        <li class="solver minor" id="dbberosion">
+          <div class="solver-head">
+            <h3>DBBErosion</h3>
+            <p class="slong">DarcyBrinkmanBiotErosion</p>
+            <span class="status">In development</span>
+          </div>
+          <p class="solver-sum">Seepage-driven erosion: flowing water carries soil out of the ground through a defect, the process behind many urban sinkholes.</p>
+        </li>
+        <li class="solver minor" id="dbbhydration">
+          <div class="solver-head">
+            <h3>DBBHydration</h3>
+            <p class="slong">DarcyBrinkmanBiotHydration</p>
+            <span class="status early">Early stage</span>
+          </div>
+          <p class="solver-sum">Water–rock reaction and the gas that it generates or releases.</p>
+        </li>
+        <li class="solver minor" id="dbbthermal-yade">
+          <div class="solver-head">
+            <h3>DBBThermal-YADE</h3>
+            <p class="slong">DarcyBrinkmanBiotThermal-YADE</p>
+            <span class="status plan">Planned</span>
+          </div>
+          <p class="solver-sum">Coupling of the base solver with the discrete-element code YADE. Work has not started.</p>
+        </li>
+      </ol>
+      <p class="note" style="margin-top:18px">This page describes what each solver is designed to do. The equations are on the <a href="theory.html">Theory</a> page, and first results of <code>DBBSolute</code> and <code>DBBRad</code> are on the <a href="simulations.html">Simulations</a> page. Papers are listed on the <a href="publications.html">publications page</a> as they appear.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 GeoMultiphysics · <a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a>, School of Civil and Environmental Engineering, Nanyang Technological University, Singapore</p>
+    <ul class="footer-links">
+      <li><a href="solvers.html">Solvers</a></li>
+      <li><a href="theory.html">Theory</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="code.html">Code</a></li>
+      <li><a href="publications.html">Publications</a></li>
+    </ul>
+    <p class="legal">GeoMultiphysics is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.</p>
+    <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>

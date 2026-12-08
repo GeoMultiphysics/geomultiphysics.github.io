@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoMultiphysics | Darcy–Brinkman–Biot solvers for coupled subsurface processes</title>
+  <meta name="description" content="GeoMultiphysics: a family of OpenFOAM-based Darcy–Brinkman–Biot solvers for two-phase flow, heat and deformation in porous media, with solute, radionuclide and reactive transport in development, from the EMERGE Group at Nanyang Technological University, Singapore.">
+  <meta property="og:site_name" content="GeoMultiphysics">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GeoMultiphysics | Darcy–Brinkman–Biot solvers for coupled subsurface processes">
+  <meta property="og:description" content="A family of OpenFOAM-based solvers for two-phase flow, heat and deformation in porous media, with solute, radionuclide and reactive transport in development, from the EMERGE Group at Nanyang Technological University, Singapore.">
+  <meta property="og:url" content="https://geomultiphysics.github.io/">
+  <meta property="og:image" content="https://geomultiphysics.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GeoMultiphysics: Darcy–Brinkman–Biot solvers for coupled multiphysics in deformable porous media">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://geomultiphysics.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="GeoMultiphysics — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="brand-bg"/><circle cx="10" cy="10.5" r="4.6" class="brand-grain"/><circle cx="22.5" cy="11.5" r="3.8" class="brand-grain"/><circle cx="13.5" cy="24" r="4.2" class="brand-grain"/><path d="M3 18.5C8 15.5 11 19 16 18S23.5 19.5 29 17.5" class="brand-flow"/></svg>
+      <span>GeoMultiphysics<small>EMERGE Group · Nanyang Technological University</small></span>
+    </a>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="solvers.html">Solvers</a>
+      <a href="theory.html">Theory</a>
+      <a href="simulations.html">Simulations</a>
+      <a href="code.html">Code</a>
+      <a href="publications.html">Publications</a>
+      <a href="index.html#team">Team</a>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">Flow · Heat · Transport · Deformation</p>
+        <h1 id="hero-name">GeoMultiphysics</h1>
+        <p class="role">Darcy–Brinkman–Biot solvers for coupled multiphysics in deformable porous media</p>
+        <p class="lead">GeoMultiphysics is a family of solvers built on OpenFOAM. The published base solver models two-phase flow, heat and solid deformation in a single framework, from open pores and fractures down to microporous clay. Solvers in development add solute and radionuclide transport and chemical reaction. The solvers are developed in the <a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a> at Nanyang Technological University, Singapore.</p>
+        <ul class="cta">
+          <li><a class="btn primary" href="solvers.html">Solver family</a></li>
+          <li><a class="btn" href="theory.html">Theory</a></li>
+          <li><a class="btn" href="code.html">Get the code</a></li>
+        </ul>
+      </div>
+
+      <figure class="concept fig-panel">
+        <svg viewBox="0 0 420 320" role="img" aria-labelledby="concept-title concept-desc">
+          <title id="concept-title">The Darcy–Brinkman–Biot idea in one domain</title>
+          <desc id="concept-desc">Cross-section of a porous material. An open channel runs through a microporous matrix and holds two solid grains. Water flows along the channel towards a gas phase on the right, seeps slowly into the matrix on both sides, and enters a fracture that it opens in the matrix below. Markers 1 to 4 point to the open channel, the matrix, the opening fracture and the gas phase.</desc>
+          <defs>
+            <pattern id="stipple" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="0.9" fill="#b39f7c"/>
+              <circle cx="6.5" cy="6.5" r="0.9" fill="#b39f7c"/>
+            </pattern>
+            <marker id="ah-flow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b5f8c"/></marker>
+            <marker id="ah-seep" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f86b3"/></marker>
+            <marker id="ah-solid" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b5a34"/></marker>
+          </defs>
+
+          <!-- microporous matrix -->
+          <rect width="420" height="320" fill="#eadfca"/>
+          <rect width="420" height="320" fill="url(#stipple)"/>
+
+          <!-- open channel (water) and its walls -->
+          <path d="M0 118C60 100 110 132 170 120S280 96 340 112S400 126 420 120L420 200C405 206 410 212 350 196C290 180 240 186 180 200C120 214 60 182 0 196Z" fill="#cfe6f3"/>
+          <path d="M0 118C60 100 110 132 170 120S280 96 340 112S400 126 420 120M0 196C60 182 120 214 180 200S290 180 350 196S405 206 420 200" fill="none" stroke="#7fb2d1" stroke-width="1.5"/>
+
+          <!-- fracture opened by the fluid in the matrix below -->
+          <path d="M206 197C224 232 260 264 305 292C276 258 254 228 236 189L232 178L204 184Z" fill="#cfe6f3"/>
+          <path d="M206 197C224 232 260 264 305 292C276 258 254 228 236 189" fill="none" stroke="#7fb2d1" stroke-width="1.5" stroke-linejoin="round"/>
+
+          <!-- gas phase (second fluid) -->
+          <path d="M300 150C300 128 330 122 360 126S405 134 420 132L420 188C400 190 370 186 345 184S300 176 300 150Z" fill="#ffffff" stroke="#5d7d92" stroke-width="1.5"/>
+
+          <!-- resolved solid grains in the channel -->
+          <circle cx="70" cy="152" r="15" fill="#a08a69" stroke="#7b6a4f" stroke-width="1.2"/>
+          <circle cx="150" cy="172" r="12" fill="#a08a69" stroke="#7b6a4f" stroke-width="1.2"/>
+
+          <!-- slow seepage into the matrix -->
+          <g fill="none" stroke="#3f86b3" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#ah-seep)">
+            <path d="M52 106L49 82"/>
+            <path d="M200 108L204 84"/>
+            <path d="M60 201L57 226"/>
+            <path d="M121 209L120 234"/>
+            <path d="M352 204L356 228"/>
+          </g>
+
+          <!-- flow along the channel and into the fracture -->
+          <g fill="none" stroke="#1b5f8c" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-flow)">
+            <path class="stream" d="M-4 132C30 126 60 124 100 132S190 142 240 130S275 124 288 128"/>
+            <path class="stream" d="M-4 176C30 180 70 182 105 168S160 144 200 148S262 152 286 150"/>
+            <path class="stream" d="M-4 188C40 190 100 196 150 194S200 192 214 200S256 248 290 278"/>
+          </g>
+
+          <!-- the solid moves: the fracture opens -->
+          <g fill="none" stroke="#7b5a34" stroke-width="2" stroke-linecap="round" marker-end="url(#ah-solid)">
+            <path d="M240 250L225 262"/>
+            <path d="M272 238L287 227"/>
+          </g>
+
+          <!-- numbered markers, explained in the key below -->
+          <g font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <circle cx="30" cy="153" r="11" fill="#17222b"/><text x="30" y="157.2" fill="#fff">1</text>
+            <circle cx="300" cy="48" r="11" fill="#17222b"/><text x="300" y="52.2" fill="#fff">2</text>
+            <circle cx="308" cy="238" r="11" fill="#17222b"/><text x="308" y="242.2" fill="#fff">3</text>
+            <circle cx="372" cy="157" r="11" fill="#17222b"/><text x="372" y="161.2" fill="#fff">4</text>
+          </g>
+        </svg>
+        <figcaption>
+          <ol class="key">
+            <li><b>1</b><span>Open pores and fractures: Navier–Stokes flow</span></li>
+            <li><b>2</b><span>Microporous matrix: Darcy flow with capillarity</span></li>
+            <li><b>3</b><span>Deformable solid: swelling, compaction and fracture</span></li>
+            <li><b>4</b><span>Two fluids, with the interface tracked by the volume-of-fluid method</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Approach ===== -->
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Approach</p>
+        <h2 id="approach-title">One set of equations, from pore to Darcy scale</h2>
+        <p>Soils and rocks hold fluid at very different scales: open pores and fractures that a mesh can resolve, and microporous regions such as clay, whose pores are far smaller than a mesh cell. The Darcy–Brinkman–Biot (DBB) framework of Carrillo and Bourg (<a href="https://doi.org/10.1029/2019WR024712" rel="noopener">2019</a>, <a href="https://doi.org/10.1029/2020WR028734" rel="noopener">2021</a>) solves one set of volume-averaged equations on one mesh for both. No interface conditions are needed between the two kinds of region, because each cell takes the right limit from what it contains.</p>
+        <a class="more" href="theory.html">The governing equations →</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="card flow">
+          <p class="num">01 · Open regions</p>
+          <h3>Navier–Stokes where the cell is open</h3>
+          <p>Where a cell holds no solid, the momentum equation reduces to the Navier–Stokes equations, and the interface between two fluids is tracked with the volume-of-fluid method.</p>
+        </article>
+        <article class="card solute">
+          <p class="num">02 · Porous regions</p>
+          <h3>Darcy where the cell is porous</h3>
+          <p>Where a cell holds a microporous solid, a drag term takes over and the same equation reduces to Darcy's law, with relative permeability and capillary pressure for two fluids.</p>
+        </article>
+        <article class="card solid">
+          <p class="num">03 · Deforming solid</p>
+          <h3>A solid that moves with the fluid</h3>
+          <p>The solid skeleton responds to fluid pressure, capillary forces and its own stresses as a poroelastic or viscoplastic material, so swelling, compaction and fluid-driven fracturing are part of the solution.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Capabilities ===== -->
+  <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Capabilities</p>
+        <h2 id="capabilities-title">What the solvers model</h2>
+        <p>The published framework already covers two-phase flow, heat and deformation. The EMERGE Group is extending it to contaminants, radionuclides, geochemistry and coupling with other codes.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <p class="num">Available now</p>
+          <h3>Published, with public source code</h3>
+          <ul class="items">
+            <li>Flow through open pores and deformable microporous regions on one mesh (<a href="publications.html#carrillo2019">Carrillo &amp; Bourg, 2019</a>).</li>
+            <li>Two immiscible fluids, with capillary pressure and relative permeability in the porous regions (<a href="publications.html#carrillo2020">Carrillo et al., 2020</a>; <a href="publications.html#carrillo2021wrr">Carrillo &amp; Bourg, 2021</a>).</li>
+            <li>Poroelastic and viscoplastic solids, including fluid-driven fracturing (Carrillo &amp; Bourg, 2021, in <a href="publications.html#carrillo2021wrr"><i>Water Resources Research</i></a> and <a href="publications.html#carrillo2021pre"><i>Physical Review E</i></a>).</li>
+            <li>Non-isothermal flow: heat transport coupled with two-phase flow and deformation (<a href="publications.html#zheng2025">Zheng &amp; Bourg, 2025</a>).</li>
+          </ul>
+        </article>
+        <article class="card react">
+          <p class="num">In development</p>
+          <h3>Extensions by the EMERGE Group</h3>
+          <ul class="items">
+            <li>Solute transport with adsorption on solids and at air–water interfaces, for per- and polyfluoroalkyl substances (PFAS) in unsaturated soils.</li>
+            <li>Radionuclide transport with decay chains, sorption and decay heat.</li>
+            <li>Geochemical reaction with PHREEQC and mineral kinetics.</li>
+            <li>Coupling with the finite-element framework MOOSE for creep and fracture mechanics.</li>
+            <li>Seepage-driven erosion of soil.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="margin-top:18px">Solvers in development are described here by what they are designed to do. What <code>DBBSolute</code> and <code>DBBRad</code> compute, with first results, is on the <a href="simulations.html">Simulations</a> page, and their equations are on the <a href="theory.html">Theory</a> page. The source code of each solver is planned for release with its paper.</p>
+    </div>
+  </section>
+
+  <!-- ===== Simulations ===== -->
+  <section class="section" id="simulations" aria-labelledby="simulations-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Simulations</p>
+        <h2 id="simulations-title">What the new solvers compute</h2>
+        <p>Two sketches of the mechanisms behind the solvers in development. They are drawings, not simulation results. The Simulations page adds first results of each solver.</p>
+        <a class="more" href="simulations.html">Mechanisms and first results →</a>
+      </div>
+
+      <article class="sim solute">
+        <figure class="fig-panel">
+          <img src="assets/img/mech-pfas.svg" width="920" height="600" loading="lazy" alt="Animated sketch of one pore between soil grains. In a dry spell an air pocket fills most of the pore and PFAS molecules line the air–water interface. During rain, water flows down through the pore, the air pocket shrinks, and the PFAS from the lost interface is carried away. During drainage the air pocket grows again and PFAS arriving from above attaches to the new interface.">
+        </figure>
+        <div class="sim-text">
+          <p class="num">DBBSolute · PFAS</p>
+          <h3>Rain releases what the interfaces hold</h3>
+          <p>In an unsaturated soil, much of the PFAS sits on the interfaces between air and water. Rain fills the pores, the interfaces shrink, and the PFAS they held moves down with the water. Drainage brings the interfaces back.</p>
+          <p><code>DBBSolute</code> computes this with one mass balance for the dissolved, the sorbed and the interface-adsorbed PFAS.</p>
+          <p><a class="more" href="simulations.html#dbbsolute">PFAS simulations →</a></p>
+        </div>
+      </article>
+
+      <article class="sim decay">
+        <figure class="fig-panel">
+          <img src="assets/img/mech-rad.svg" width="920" height="600" loading="lazy" alt="Animated sketch of a waste package in clay, in four steps. Nuclides leave the package and spread into the clay, and some of them sorb on it. Dissolved and sorbed nuclides alike turn from parent into daughter. The decays warm the clay and send out gamma radiation. In the warm clay sorbed nuclides come free and the dissolved ones spread further.">
+        </figure>
+        <div class="sim-text">
+          <p class="num">DBBRad · radionuclides</p>
+          <h3>The source makes the heat that moves it</h3>
+          <p>Nuclides leave a waste package and spread into the clay, where part of them sorbs. Dissolved or sorbed, every atom decays. Each decay releases heat, and many decays also emit γ radiation. Warm clay sorbs less and lets nuclides diffuse faster.</p>
+          <p><code>DBBRad</code> computes transport, decay heat and dose from the same inventory.</p>
+          <p><a class="more" href="simulations.html#dbbrad">Radionuclide simulations →</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Solver family ===== -->
+  <section class="section" id="family" aria-labelledby="family-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Solvers</p>
+        <h2 id="family-title">The solver family</h2>
+        <p>Each solver adds physics to the solvers it builds on. A name is <code>DBB</code>, then the feature, then a second code when the coupling with it is what the solver adds.</p>
+        <a class="more" href="solvers.html">All solvers →</a>
+      </div>
+
+      <ol class="fam">
+        <li><a href="solvers.html#dbbthermal"><code class="sname">DBBThermal</code></a><span class="adds">Base solver: non-isothermal two-phase flow in deformable, multiscale porous media</span><span class="status pub">Published · code public</span></li>
+        <li><a href="solvers.html#dbbsolute"><code class="sname">DBBSolute</code></a><span class="adds">Adds solute transport and adsorption, for PFAS in unsaturated soils</span><span class="status">In development</span></li>
+        <li><a href="solvers.html#dbbrad"><code class="sname">DBBRad</code></a><span class="adds">Adds radionuclides: decay chains, sorption and decay heat</span><span class="status">In development</span></li>
+        <li><a href="solvers.html#dbbrad-moose"><code class="sname">DBBRad-MOOSE</code></a><span class="adds">Adds finite-element mechanics in MOOSE, for creep of concrete liners</span><span class="status">In development</span></li>
+        <li><a href="solvers.html#dbbreactive"><code class="sname">DBBReactive</code></a><span class="adds">Adds geochemistry and rock damage, for fault reactivation and self-sealing</span><span class="status">In development</span></li>
+        <li><a href="solvers.html#dbbradfracture-moose"><code class="sname">DBBRadFracture-MOOSE</code></a><span class="adds">Adds fracture driven by decay heat in a repository near field</span><span class="status">In development</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Lineage ===== -->
+  <section class="section" id="lineage" aria-labelledby="lineage-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Lineage</p>
+        <h2 id="lineage-title">Where the framework comes from</h2>
+        <p>GeoMultiphysics builds on open-source work first published by Francisco J. Carrillo and Ian C. Bourg at Princeton University.</p>
+      </div>
+      <ol class="timeline">
+        <li><time datetime="2019">2019</time><span>The Darcy–Brinkman–Biot approach for single-phase flow through macropores and deformable microporous regions (<a href="publications.html#carrillo2019">Carrillo &amp; Bourg, <i>Water Resources Research</i></a>).</span></li>
+        <li><time datetime="2020">2020</time><span>An open-source micro-continuum solver for two-phase flow in multiscale porous media, <code>hybridPorousInterFoam</code> (<a href="publications.html#carrillo2020">Carrillo, Bourg &amp; Soulaine, <i>Journal of Computational Physics: X</i></a>).</span></li>
+        <li><time datetime="2021">2021</time><span>Two-phase flow within and around deformable porous materials, released as <code>hybridBiotInterFoam</code> (<a href="publications.html#carrillo2021wrr">Carrillo &amp; Bourg, <i>Water Resources Research</i></a>).</span></li>
+        <li><time datetime="2025">2025</time><span>The non-isothermal extension, released as <code>hybridBiotThermalInterFoam</code> (<a href="publications.html#zheng2025">Zheng &amp; Bourg, <i>Water Resources Research</i></a>). This is the base solver of the family, <a href="solvers.html#dbbthermal"><code>DBBThermal</code></a>.</span></li>
+        <li><time datetime="2026">2026 –</time><span class="here">GeoMultiphysics: the EMERGE Group at Nanyang Technological University extends the base solver to solutes, radionuclides, geochemistry and coupling with other codes.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Team and contact ===== -->
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="section-head">
+          <p class="kicker">Team</p>
+          <h2 id="team-title">Developed in the EMERGE Group</h2>
+        </div>
+        <p class="lead">GeoMultiphysics is developed by Xiaojin Zheng (group lead) and Yanhao Ning in the <a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a> at the School of Civil and Environmental Engineering, Nanyang Technological University, Singapore.</p>
+        <p class="muted">We welcome collaboration on benchmark and verification cases and on applications in contaminant containment, radioactive-waste disposal and subsurface energy. The quickest way to reach the developers is through the group website.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span class="lbl">Group</span><a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a></li>
+        <li><span class="lbl">Address</span><span>School of Civil and Environmental Engineering, Nanyang Technological University, 50 Nanyang Avenue, Singapore 639798</span></li>
+        <li><span class="lbl">Contact</span><a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Through the EMERGE Group website</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 GeoMultiphysics · <a href="https://sites.google.com/view/xjzheng/home" rel="noopener">Environmental and Energy Geotechnics (EMERGE) Group</a>, School of Civil and Environmental Engineering, Nanyang Technological University, Singapore</p>
+    <ul class="footer-links">
+      <li><a href="solvers.html">Solvers</a></li>
+      <li><a href="theory.html">Theory</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="code.html">Code</a></li>
+      <li><a href="publications.html">Publications</a></li>
+    </ul>
+    <p class="legal">GeoMultiphysics is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.</p>
+    <p class="updated">Last updated December 2026</p>
+  </div>
+</footer>
+</body>
+</html>
